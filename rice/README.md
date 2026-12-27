@@ -4,9 +4,9 @@ A first simulation of perennial rice. It creates virtual annual and perennial
 parents, crosses them, and follows yield, regrowth and plant survival over five
 harvests from one planting.
 
-**It has not been checked against field results yet**, so don't use it to choose
-a breeding strategy. The next step is to compare it with the perennial variety
-PR23.
+**It does not match field results yet**, so don't use it to choose a breeding
+strategy. With the current settings, regrown crops keep about half as much yield
+as the perennial variety PR23 did in China. See [Check against PR23](#check-against-pr23).
 
 ## Files
 
@@ -17,7 +17,8 @@ PR23.
 | [`01_estimate.R`](01_estimate.R) | Calculates the starting values from the trial data |
 | [`02_founders.R`](02_founders.R) | Creates the parents and the lines from crossing them |
 | [`03_example.R`](03_example.R) | Runs the example and writes `results/` |
-| [`data/`](data/) | The Laos trial data, with credit and known problems |
+| [`05_validate.R`](05_validate.R) | Compares the regrowth model with published PR23 yields |
+| [`data/`](data/) | The Laos trial data and PR23 yields, with credit and known problems |
 
 The regrowth, survival and trait functions are in [`shared/`](../shared/), so
 other crops can use them.
@@ -74,14 +75,50 @@ Yield genes come mostly from the annual parent and regrowth genes from the
 perennial parent, so the two are inherited in opposition at first. Later rounds of
 crossing can break that part of the link.
 
+## Check against PR23
+
+![Yield of PR23 and of the model over ten harvests at three sites](results/validation.png)
+
+Yields are relative to annual rice replanted beside PR23 in the same season, with
+the first harvest set to 1. This removes differences between seasons. The field
+values are from Zhang et al. (2023). Averages over the regrown harvests:
+
+| Site | PR23 in the field | Current settings | `kept_intercept` = -0.52 |
+|---|---|---|---|
+| Mengzhe (used to fit) | 0.69 | 0.42 | 0.70 |
+| Menglian (test) | 0.87 | 0.40 | 0.68 |
+| Xinping (test) | 0.80 | 0.40 | 0.68 |
+
+- **Regrown crops lose too much yield in the model.** Raising `kept_intercept`
+  from -1.25 to -0.52 closes the gap at Mengzhe and more than half of it at the
+  other two sites.
+- **The model misses the late decline.** At Mengzhe, PR23 fell to 0.38 by the tenth
+  harvest, while the fitted model stays at 0.66. Setting `ageing` to 0.12, with two
+  other values refitted, follows that drop, but it then loses plants faster than
+  PR23 did. The other sites declined at different times.
+- **No setting has been changed.** `settings.R` still holds the Laos values.
+
+Limits of this check:
+
+- PR23's plant survival is taken from the trials, not predicted, so only yield is
+  tested. Yields in t/ha and the genetic part of the model are not tested.
+- Menglian and Xinping are other sites in the same experiment with the same
+  variety. They are a partial test, not an independent one. Once settings are fitted
+  to PR23, these results can't confirm them.
+- PR23 is one selected variety on irrigated land with two harvests a year.
+
+Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
+[`validation.csv`](results/validation.csv) and
+[`validation_errors.csv`](results/validation_errors.csv).
+
 ## Main assumptions
 
 - **The correlation between yield and regrowth is not known.** Test the whole
   range from -0.4 to 0.7.
 - **Regrown crops keep little yield.** The relationship comes from 10 lines at one
   site in Laos, where regrown crops averaged 37% of the first crop. PR23 kept 86%
-  in its second year at an irrigated site in China. The model will probably
-  predict too steep a decline for PR23.
+  in its second year at an irrigated site in China, and the check above shows the
+  model loses too much yield.
 - **The parents are partly guessed.** Annual yield comes from one variety, RD23.
   The yield and survival of the perennial parents are assumed.
 - **Not modelled:** sterility of the F1 plants, differences between sites, pests

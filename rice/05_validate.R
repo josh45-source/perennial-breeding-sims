@@ -1,0 +1,104 @@
+# Check the regrowth model against published yields of the perennial variety PR23.
+#
+# Run from the rice/ folder:  Rscript 05_validate.R
+# Writes results/validation.csv, validation_errors.csv and validation.png
+# Needs only base R. Settings are read from settings.R and are not changed.
+#
+# What is compared: PR23 yield divided by the yield of annual rice replanted
+# beside it in the same season, relative to the first harvest. This removes the
+# differences between seasons and years, which the model does not include.
+#
+# What is not tested: yield in t/ha (the model uses Laos yields), and the genetic
+# part of the model. PR23's survival is taken from the trial, not predicted.
+
+source("../shared/perennial.R")
+source("settings.R")
+
+pr23 <- read.csv("data/pr23_yunnan.csv")
+pr23$ratio    <- pr23$pr23_yield / pr23$annual_yield
+pr23$observed <- pr23$ratio / ave(pr23$ratio, pr23$site, FUN = function(x) x[1])
+sites <- split(pr23, factor(pr23$site, c("Mengzhe", "Menglian", "Xinping")))
+
+# Regrowth ability that gives the plant loss measured at a site.
+measured_ability <- function(d) {
+  n <- nrow(d)
+  qnorm((d$plants_regrown[n] / 100)^(1 / (d$harvest[n] - 1)))
+}
+
+# Yield of one line relative to its first harvest. A very large plot is used so
+# that chance has almost no effect.
+predict_line <- function(ability, n_harvests, kept_intercept, ageing = 0) {
+  s <- modifyList(settings, list(
+    years = n_harvests, harvests_per_year = 1, reps = 1, plants_per_rep = 1e7,
+    kept_intercept = kept_intercept, ageing = ageing))
+  set.seed(s$seed)
+  follow_harvests("PR23", 1, ability, s)
+}
+predict_site <- function(d, kept_intercept)
+  predict_line(measured_ability(d), nrow(d), kept_intercept)
+
+error <- function(predicted, observed) sqrt(mean((predicted - observed)[-1]^2))
+
+# Fit one setting at Mengzhe only, then test it at the other two sites.
+fit <- optimize(function(k) error(predict_site(sites$Mengzhe, k)$yield, sites$Mengzhe$observed),
+                c(-2, 2))
+fitted_intercept <- round(fit$minimum, 2)
+
+out <- do.call(rbind, lapply(sites, function(d) {
+  now   <- predict_site(d, settings$kept_intercept)
+  tuned <- predict_site(d, fitted_intercept)
+  data.frame(site = d$site, harvest = d$harvest, season = d$season,
+             observed = d$observed, current = now$yield, tuned = tuned$yield,
+             plants_observed = d$plants_regrown / 100, plants_model = now$stand)
+}))
+errors <- do.call(rbind, lapply(split(out, factor(out$site, names(sites))), function(d)
+  data.frame(site = d$site[1],
+             used_for_fitting = d$site[1] == "Mengzhe",
+             observed_mean = mean(d$observed[-1]),
+             current_mean  = mean(d$current[-1]),
+             tuned_mean    = mean(d$tuned[-1]),
+             current_error = error(d$current, d$observed),
+             tuned_error   = error(d$tuned, d$observed))))
+
+# Would ageing explain the late decline? Fitted at Mengzhe to yield and plants.
+d <- sites$Mengzhe
+aged <- optim(c(2, fitted_intercept, 0.05), function(p) {
+  m <- predict_line(p[1], nrow(d), p[2], p[3])
+  sum((m$yield - d$observed)^2) + sum((m$stand - d$plants_regrown / 100)^2)
+})$par
+errors$ageing_error <- sapply(sites, function(d)
+  error(predict_line(aged[1], nrow(d), aged[2], aged[3])$yield, d$observed))
+
+round_all <- function(x) { n <- sapply(x, is.numeric); x[n] <- lapply(x[n], round, 3); x }
+dir.create("results", showWarnings = FALSE)
+write.csv(round_all(out), "results/validation.csv", row.names = FALSE)
+write.csv(round_all(errors), "results/validation_errors.csv", row.names = FALSE)
+cat("kept_intercept now:", settings$kept_intercept, " fitted at Mengzhe:", fitted_intercept, "\n")
+cat("With ageing: ability", round(aged[1], 2), " kept_intercept", round(aged[2], 2),
+    " ageing", round(aged[3], 2), "\n")
+print(round_all(errors), row.names = FALSE)
+
+# --- Figure ------------------------------------------------------------------
+series  <- c("observed", "current", "tuned")
+labels  <- c("PR23 in the field", "Model, current settings", "Model, kept_intercept fitted at Mengzhe")
+colours <- c("#191919", "#f47230", "#257de0")
+symbols <- c(16, 17, 15)
+png("results/validation.png", width = 2200, height = 1000, res = 200)
+layout(rbind(1:3, 4), heights = c(6, 1))
+par(mar = c(4, 3.5, 3, 1), family = "sans")
+for (name in names(sites)) {
+  d <- out[out$site == name, ]
+  plot(NA, xlim = c(1, 10), ylim = c(0, 1.2), axes = FALSE, xlab = "Harvest", ylab = "",
+       main = paste0(name, if (name == "Mengzhe") " (used to fit)" else " (test)"),
+       adj = 0, font.main = 1, col.lab = "#666666", col.main = "#191919")
+  grid(nx = NA, ny = NULL, col = "#e6e6e6", lty = 1)
+  axis(1, at = 1:10, lwd = 0, col.axis = "#666666")
+  axis(2, lwd = 0, las = 1, col.axis = "#666666")
+  for (k in 1:3) lines(d$harvest, d[[series[k]]], type = "o", col = colours[k],
+                       pch = symbols[k], lwd = 2, cex = 1.2)
+}
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center", labels, col = colours, pch = symbols, lwd = 2, pt.cex = 1.2,
+       horiz = TRUE, bty = "n", text.col = "#191919")
+invisible(dev.off())
