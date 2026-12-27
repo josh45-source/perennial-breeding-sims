@@ -1,2 +1,56 @@
 # perennial-breeding-sims
-Open AlphaSimR simulations for breeding perennial crops, starting with rice
+
+Open AlphaSimR simulations for breeding perennial crops, starting with rice.
+
+## Purpose
+
+Perennial crops regrow after harvest, so one planting can be harvested for
+several seasons or years. Breeding them means selecting for regrowth and
+survival as well as yield. This project aims to simulate different breeding
+strategies for perennial crops and compare them on the same budget. Rice comes
+first, and other crops, such as Kernza, may follow.
+
+## Status
+
+This is early work. The repository currently holds only its structure and
+documentation. There is no simulation code, data or result here yet.
+
+## Structure
+
+| Folder | What it will hold |
+|---|---|
+| [`rice/`](rice/) | The rice simulations, their settings and their data sources |
+| [`shared/`](shared/) | R functions used by more than one crop |
+| [`docs/`](docs/) | Guides and notes on methods and assumptions |
+
+## Use of AI
+
+This project is developed with AI assistance. Claude, an AI model made by
+Anthropic, helps to draft code and documentation, including this README.
+Joshua directs the project and decides what is included.
+
+## Credits
+
+The simulations will be built with
+[AlphaSimR](https://cran.r-project.org/package=AlphaSimR), and we plan to adapt
+[plant breeding scripts](https://github.com/HighlanderLab/jbancic_alphasimr_plants)
+published by Jon Bančič, Philip Greenspoon, Chris Gaynor and Gregor Gorjanc.
+Please cite their work if you use this repository:
+
+- Gaynor, R. C., Gorjanc, G., & Hickey, J. M. (2021). AlphaSimR: an R package
+  for breeding program simulations. *G3: Genes, Genomes, Genetics*, 11(2),
+  jkaa017. https://doi.org/10.1093/g3journal/jkaa017
+- Bančič, J., Greenspoon, P., Gaynor, R. C., & Gorjanc, G. (2025). Plant
+  breeding simulations with AlphaSimR. *Crop Science*, 65(1), e21312.
+  https://doi.org/10.1002/csc2.21312
+
+This is an independent project. It is not affiliated with or endorsed by the
+authors of these works.
+
+## Citing this repository
+
+See [`CITATION.cff`](CITATION.cff), or use **Cite this repository** on GitHub.
+
+## License
+
+[MIT](LICENSE)
