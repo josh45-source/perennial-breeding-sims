@@ -12,9 +12,11 @@ first, and other crops, such as Kernza, may follow.
 
 ## Status
 
-This is early work. The repository holds its structure, documentation and the
+This is early work. The repository holds the
 [starting values for rice](rice/parameters.csv), estimated from published field
-trials. There is no simulation code or result here yet.
+trials, and a [first rice simulation](rice/) that follows virtual parents and
+their offspring over five harvests. The simulation has not been checked against
+field results yet, and no breeding strategies have been compared.
 
 ## Structure
 
@@ -22,6 +24,7 @@ trials. There is no simulation code or result here yet.
 |---|---|
 | [`rice/`](rice/) | The rice simulations, their settings and their data sources |
 | [`shared/`](shared/) | R functions used by more than one crop |
+| [`tests/`](tests/) | Quick checks of the shared functions |
 | [`docs/`](docs/) | Guides and notes on methods and assumptions |
 
 ## Use of AI
@@ -32,7 +35,7 @@ Joshua directs the project and decides what is included or not.
 
 ## Credits
 
-The simulations will be built with
+The simulations are built with
 [AlphaSimR](https://cran.r-project.org/package=AlphaSimR), and we plan to adapt
 [plant breeding scripts](https://github.com/HighlanderLab/jbancic_alphasimr_plants)
 published by Jon Bančič, Philip Greenspoon, Chris Gaynor and Gregor Gorjanc.

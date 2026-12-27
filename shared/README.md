@@ -1,6 +1,10 @@
 # Shared
 
-This folder will hold R functions used by more than one crop, such as regrowth
-and survival over years, summary measures and plots.
+R functions used by more than one crop.
 
-There is no code here yet.
+| File | What it does |
+|---|---|
+| [`perennial.R`](perennial.R) | Survival, regrowth and yield over repeated harvests. Needs only R |
+| [`traits.R`](traits.R) | Two linked genetic traits that differ between annual and perennial parents. Uses AlphaSimR |
+
+To check them, run `Rscript tests/test_shared.R` from the repository folder.

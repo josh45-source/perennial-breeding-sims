@@ -52,6 +52,20 @@ r_regrow_survival <- link(yield2, survival)
 v_s <- var(survival)
 v_s <- c(11 * v_s / qchisq(0.975, 11), v_s, 11 * v_s / qchisq(0.025, 11))
 
+# --- Values on the scale the simulation uses ---------------------------------
+# Regrowth ability is a normal score r. A plant survives with probability
+# pnorm(r). A regrown crop keeps the fraction pnorm(intercept + slope * r) of
+# first-crop yield. Survival of 100% is set to 99.5% so that r is finite.
+annual_yield <- mean(d$Yield[d$Entry == "13" & d$Env %in% 1:3])
+ability      <- qnorm(pmin(survival, 99.5) / 100)
+v_a          <- var(ability)
+v_a          <- c(11 * v_a / qchisq(0.975, 11), v_a, 11 * v_a / qchisq(0.025, 11))
+napok        <- tapply(first$Yield[first$Env == 3], factor(first$Entry[first$Env == 3], line_ids), mean)
+kept         <- yield2 / napok            # same site, 2012 over 2011, 10 lines
+fit3         <- lm(qnorm(kept) ~ ability)
+ci3          <- confint(fit3)
+kept_mean    <- mean(yield2[!is.na(kept)]) / mean(napok[!is.na(kept)])
+
 # --- PR23 at Mengzhe: two harvests a year from one planting, t/ha ------------
 pr23 <- rbind(first  = c(10.9, 8.7, 8.2, 8.1, 5.3),
               second = c(6.6, 6.4, 6.2, 6.0, 3.1))
@@ -110,6 +124,19 @@ out <- rbind(
     "Averages of 10 lines, not a genetic correlation"),
   p("cor_genetic_yield_survival", c(-0.4, 0.3, 0.7), "r", "assumed", "none", "assumed",
     "Guided by cor_first_yield_survival; test the whole range in the simulation"),
+
+  p("annual_yield_mean", annual_yield, "t/ha", "calculated", laos, "medium",
+    "RD23, 3 sites, 2011; one annual variety"),
+  p("regrowth_ability_mean", mean(ability), "normal score", "calculated", laos, "medium",
+    "Survival of 12 lines as qnorm(proportion)"),
+  p("regrowth_ability_var", v_a, "normal score^2", "calculated", laos, "low",
+    "Between lines; includes measurement error"),
+  p("regrowth_kept_mean", kept_mean, "ratio", "calculated", laos, "low",
+    "Regrown yield over first-crop yield, Na Pok 2012 over 2011, 10 lines; far below PR23 in China"),
+  p("regrowth_kept_intercept", c(ci3[1, 1], coef(fit3)[1], ci3[1, 2]), "normal score",
+    "calculated", laos, "low", "Fraction kept = pnorm(intercept + slope * regrowth ability)"),
+  p("regrowth_kept_slope", c(ci3[2, 1], coef(fit3)[2], ci3[2, 2]), "normal score", "calculated",
+    laos, "low", "As above; fitted to 10 line averages at one site"),
 
   do.call(rbind, lapply(2:5, function(y)
     p(paste0("pr23_yield_year", y, "_vs_year1"), pr23_rel[y], "ratio", "calculated",
