@@ -12,8 +12,9 @@ first, and other crops, such as Kernza, may follow.
 
 ## Status
 
-This is early work. The repository currently holds only its structure and
-documentation. There is no simulation code, data or result here yet.
+This is early work. The repository holds its structure, documentation and the
+[starting values for rice](rice/parameters.csv), estimated from published field
+trials. There is no simulation code or result here yet.
 
 ## Structure
 
