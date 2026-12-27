@@ -5,8 +5,9 @@ parents, crosses them, and follows yield, regrowth and plant survival over five
 harvests from one planting.
 
 **It does not match field results yet**, so don't use it to choose a breeding
-strategy. With the current settings, regrown crops keep about half as much yield
-as the perennial variety PR23 did in China. See [Check against PR23](#check-against-pr23).
+strategy. With the default Laos setting, regrown crops keep about half as much
+yield as the perennial variety PR23 did in China. The irrigated setting is closer,
+but it misses the late decline. See [Check against PR23](#check-against-pr23).
 
 ## Files
 
@@ -32,7 +33,9 @@ this folder:
 Rscript 03_example.R
 ```
 
-It takes about half a minute. To recreate the starting values, run
+It takes about half a minute. To simulate irrigated land with two harvests a year,
+set `growing_site` to `"irrigated"` in `settings.R`. The example below uses the
+default, `"laos"`. To recreate the starting values, run
 `Rscript 01_estimate.R`, which needs only R.
 
 In `parameters.csv`, `basis` says whether a value was calculated from the data,
@@ -83,29 +86,30 @@ Yields are relative to annual rice replanted beside PR23 in the same season, wit
 the first harvest set to 1. This removes differences between seasons. The field
 values are from Zhang et al. (2023). Averages over the regrown harvests:
 
-| Site | PR23 in the field | Current settings | `kept_intercept` = -0.52 |
+| Site | PR23 in the field | Laos setting | Irrigated setting |
 |---|---|---|---|
 | Mengzhe (used to fit) | 0.69 | 0.42 | 0.70 |
 | Menglian (test) | 0.87 | 0.40 | 0.68 |
 | Xinping (test) | 0.80 | 0.40 | 0.68 |
 
-- **Regrown crops lose too much yield in the model.** Raising `kept_intercept`
-  from -1.25 to -0.52 closes the gap at Mengzhe and more than half of it at the
-  other two sites.
+- **With the Laos setting, regrown crops lose too much yield.** The irrigated setting
+  raises `kept_intercept` from -1.25 to -0.52. That closes the gap at Mengzhe and more
+  than half of it at the other two sites.
 - **The model misses the late decline.** At Mengzhe, PR23 fell to 0.38 by the tenth
-  harvest, while the fitted model stays at 0.66. Setting `ageing` to 0.12, with two
+  harvest, while the irrigated setting stays at 0.66. Setting `ageing` to 0.12, with two
   other values refitted, follows that drop, but it then loses plants faster than
-  PR23 did. The other sites declined at different times.
-- **No setting has been changed.** `settings.R` still holds the Laos values.
+  PR23 did. The other sites declined at different times, so
+  `ageing` is still 0.
 
 Limits of this check:
 
 - PR23's plant survival is taken from the trials, not predicted, so only yield is
   tested. Yields in t/ha and the genetic part of the model are not tested.
 - Menglian and Xinping are other sites in the same experiment with the same
-  variety. They are a partial test, not an independent one. Once settings are fitted
-  to PR23, these results can't confirm them.
-- PR23 is one selected variety on irrigated land with two harvests a year.
+  variety. They are a partial test, not an independent one. The irrigated
+  setting is fitted to PR23, so these results can't confirm it.
+- PR23 is one selected variety. The irrigated setting still uses first-crop yields and
+  plant survival from Laos.
 
 Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
 [`validation.csv`](results/validation.csv) and
@@ -115,7 +119,7 @@ Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
 
 - **The correlation between yield and regrowth is not known.** Test the whole
   range from -0.4 to 0.7.
-- **Regrown crops keep little yield.** The relationship comes from 10 lines at one
+- **Regrown crops keep little yield in the Laos setting.** The relationship comes from 10 lines at one
   site in Laos, where regrown crops averaged 37% of the first crop. PR23 kept 86%
   in its second year at an irrigated site in China, and the check above shows the
   model loses too much yield.

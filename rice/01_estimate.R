@@ -137,10 +137,13 @@ out <- rbind(
     "calculated", laos, "low", "Fraction kept = pnorm(intercept + slope * regrowth ability)"),
   p("regrowth_kept_slope", c(ci3[2, 1], coef(fit3)[2], ci3[2, 2]), "normal score", "calculated",
     laos, "low", "As above; fitted to 10 line averages at one site"),
+  # Fitted by 05_validate.R, which stops if this value is out of date.
+  p("regrowth_kept_intercept_irrigated", -0.52, "normal score", "calculated", china, "low",
+    "Fitted to PR23 at Mengzhe with the Laos slope; irrigated, two harvests a year"),
 
   do.call(rbind, lapply(2:5, function(y)
     p(paste0("pr23_yield_year", y, "_vs_year1"), pr23_rel[y], "ratio", "calculated",
-      china, "medium", "One variety at Mengzhe; for checking the model, not for fitting it")))
+      china, "medium", "One variety at Mengzhe; the irrigated setting is fitted to this trial")))
 )
 
 write.csv(out, "parameters.csv", row.names = FALSE, na = "")
