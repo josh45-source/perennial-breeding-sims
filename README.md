@@ -27,7 +27,7 @@ documentation. There is no simulation code, data or result here yet.
 
 This project is developed with AI assistance. Claude, an AI model made by
 Anthropic, helps to draft code and documentation, including this README.
-Joshua directs the project and decides what is included.
+Joshua directs the project and decides what is included or not.
 
 ## Credits
 
