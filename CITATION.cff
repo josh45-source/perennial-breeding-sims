@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it along with the works listed under references."
+type: software
+title: "perennial-breeding-sims"
+abstract: "Open AlphaSimR simulations for breeding perennial crops, starting with rice."
+authors:
+  - given-names: "Joash Joshua"
+    family-names: "Ayo"
+repository-code: "https://github.com/josh45-source/perennial-breeding-sims"
+license: MIT
+references:
+  - type: article
+    title: "AlphaSimR: an R package for breeding program simulations"
+    authors:
+      - given-names: "R. Chris"
+        family-names: "Gaynor"
+      - given-names: "Gregor"
+        family-names: "Gorjanc"
+      - given-names: "John M."
+        family-names: "Hickey"
+    journal: "G3: Genes, Genomes, Genetics"
+    year: 2021
+    volume: 11
+    issue: 2
+    doi: 10.1093/g3journal/jkaa017
+  - type: article
+    title: "Plant breeding simulations with AlphaSimR"
+    authors:
+      - given-names: "Jon"
+        family-names: "Bančič"
+      - given-names: "Philip"
+        family-names: "Greenspoon"
+      - given-names: "R. Chris"
+        family-names: "Gaynor"
+      - given-names: "Gregor"
+        family-names: "Gorjanc"
+    journal: "Crop Science"
+    year: 2025
+    volume: 65
+    issue: 1
+    doi: 10.1002/csc2.21312
