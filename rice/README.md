@@ -65,6 +65,20 @@ Averages of 10 runs, with a correlation of 0.3. "Best tenth" means the new lines
 with the highest total recorded yield over the five harvests. The numbers are in
 [`example_harvests.csv`](results/example_harvests.csv).
 
+The same five years with each growing site, for a correlation of 0.3:
+
+| | Laos, 5 harvests | Irrigated, 10 harvests |
+|---|---|---|
+| Perennial parents, second harvest | 0.25 t/ha | 0.38 t/ha |
+| Best tenth of new lines, second harvest | 0.40 t/ha | 0.94 t/ha |
+| Best tenth of new lines, total | 3.42 t/ha | 6.87 t/ha |
+| Best tenth of new lines, plants alive at the end | 36% | 21% |
+
+The irrigated numbers are in
+[`example_irrigated_harvests.csv`](results/example_irrigated_harvests.csv). Plants
+face the same risk at each harvest in both cases, so ten harvests leave fewer alive.
+The best tenth is chosen separately for each site.
+
 The correlation you set is not the one you see in the new lines
 ([`example_correlations.csv`](results/example_correlations.csv)):
 
