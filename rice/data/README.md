@@ -38,7 +38,8 @@ was removed. No value was changed.
    36 plots with a yield, 31 are identical in both years and the other 5 differ
    by 0.01 t/ha. The file averages 2.63 t/ha for 2012, but the paper reports
    0.17 t/ha for that site (which it calls Pakse). These 2012 yields are not
-   used.
+   used. The published average is used instead, only to show how poor a season
+   can be.
 2. **The regrowth percentages do not look like independent plot measurements.**
    Na Pok is exactly 2 points below Phonengam in 31 of 39 plots and equal in the
    other 8. Only line averages are used, and no heritability is

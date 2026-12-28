@@ -66,6 +66,11 @@ fit3         <- lm(qnorm(kept) ~ ability)
 ci3          <- confint(fit3)
 kept_mean    <- mean(yield2[!is.na(kept)]) / mean(napok[!is.na(kept)])
 
+# Phonengam in 2012 was close to a crop failure. The file has no usable yields for
+# it, so this uses the average published by Samson et al. (2018), 0.17 t/ha.
+phonengam      <- first$Yield[first$Env == 2]
+kept_mean_poor <- 0.17 / mean(phonengam)
+
 # --- PR23 at Mengzhe: two harvests a year from one planting, t/ha ------------
 pr23 <- rbind(first  = c(10.9, 8.7, 8.2, 8.1, 5.3),
               second = c(6.6, 6.4, 6.2, 6.0, 3.1))
@@ -74,6 +79,7 @@ pr23_rel <- colSums(pr23) / sum(pr23[, 1])
 # --- Parameter table ---------------------------------------------------------
 laos  <- "Laos trial data, doi 10.17632/7dr2kxzdyb.1"
 china <- "Zhang et al. 2023, doi 10.1038/s41893-022-00997-3"
+paper <- "Samson et al. 2018, doi 10.1017/S0014479717000266"
 irri  <- "Seck et al. 2024, doi 10.3389/fpls.2024.1488814"
 
 # est is one value, or c(low, value, high)
@@ -133,6 +139,9 @@ out <- rbind(
     "Between lines; includes measurement error"),
   p("regrowth_kept_mean", kept_mean, "ratio", "calculated", laos, "low",
     "Regrown yield over first-crop yield, Na Pok 2012 over 2011, 10 lines; far below PR23 in China"),
+  p("regrowth_kept_mean_poor_season", kept_mean_poor, "ratio", "calculated",
+    paste0(laos, "; ", paper), "low",
+    "Phonengam, published 2012 mean (0.17 t/ha) over 2011 yield in the file; not used by the model"),
   p("regrowth_kept_intercept", c(ci3[1, 1], coef(fit3)[1], ci3[1, 2]), "normal score",
     "calculated", laos, "low", "Fraction kept = pnorm(intercept + slope * regrowth ability)"),
   p("regrowth_kept_slope", c(ci3[2, 1], coef(fit3)[2], ci3[2, 2]), "normal score", "calculated",
