@@ -11,30 +11,44 @@ from_table <- function(name) {
   value
 }
 
-# Where the crop grows. This sets the yield kept by regrown crops, how fast it falls
-# with age, and the number of harvests a year:
+# Where the crop grows. This sets the number of harvests a year, the yield kept by
+# regrown crops and how fast it falls with age, the first-crop yields, and how often
+# annual rice regrows:
 #   "laos"       dry Laos site, one harvest a year
 #   "irrigated"  irrigated land as in Yunnan, China, two harvests a year. The yield
 #                kept and the loss of vigour are fitted to PR23 at one site (see
-#                05_validate.R), so PR23 can no longer confirm them.
+#                05_validate.R), so PR23 can no longer confirm them. First-crop yields
+#                and annual rice come from other trials in Yunnan.
 #   "poor"       as "laos", but regrown crops keep only the 6.6% seen at Phonengam in
 #                2012, in every year. A worst case, not a forecast.
-# First-crop yields and plant survival come from Laos in all cases.
+# How well perennial lines survive comes from Laos in all cases.
 growing_site <- "laos"
 
+# Each value below replaces the setting of the same name further down.
 sites <- list(
-  laos      = list(harvests_per_year = 1,
-                   kept_intercept = from_table("regrowth_kept_intercept"),
-                   vigour_loss = 0),   # not known: Laos had only one regrown crop
-  irrigated = list(harvests_per_year = 2,
-                   kept_intercept = from_table("regrowth_kept_intercept_irrigated"),
-                   vigour_loss = from_table("regrowth_vigour_loss_irrigated")),
-  poor      = list(harvests_per_year = 1,
-                   # so that a line of average regrowth ability in Laos keeps 6.6%
-                   kept_intercept = qnorm(from_table("regrowth_kept_mean_poor_season")) -
-                     from_table("regrowth_kept_slope") * from_table("regrowth_ability_mean"),
-                   vigour_loss = 0)
+  laos = list(
+    harvests_per_year = 1,
+    kept_intercept    = from_table("regrowth_kept_intercept"),
+    vigour_loss       = 0,      # not known: Laos had only one regrown crop
+    annual_yield      = from_table("annual_yield_mean"),
+    annual_survival   = 0.005,  # assumed: near zero, as no RD23 plant regrew in Laos
+    yield_variance    = from_table("yield_first_crop_var_genotype"),
+    gxe_variance      = from_table("yield_first_crop_var_gxe"),
+    error_variance    = from_table("yield_first_crop_var_error")),
+  irrigated = list(
+    harvests_per_year = 2,
+    kept_intercept    = from_table("regrowth_kept_intercept_irrigated"),
+    vigour_loss       = from_table("regrowth_vigour_loss_irrigated"),
+    annual_yield      = from_table("annual_yield_mean_irrigated"),
+    annual_survival   = from_table("annual_survival_irrigated"),
+    yield_variance    = from_table("yield_first_crop_var_genotype_irrigated"),
+    gxe_variance      = from_table("yield_first_crop_var_gxe_irrigated"),
+    error_variance    = from_table("yield_first_crop_var_error_irrigated"))
 )
+sites$poor <- modifyList(sites$laos, list(
+  # so that a line of average regrowth ability in Laos keeps 6.6%
+  kept_intercept = qnorm(from_table("regrowth_kept_mean_poor_season")) -
+    from_table("regrowth_kept_slope") * from_table("regrowth_ability_mean")))
 if (!growing_site %in% names(sites)) stop("growing_site must be one of: ", toString(names(sites)))
 
 settings <- list(
@@ -57,13 +71,13 @@ settings <- list(
   selfing_rounds    = 5,      # assumed; from F1 to F6, one plant kept each round
 
   # --- Parent averages ---
-  annual_yield       = from_table("annual_yield_mean"),   # t/ha
+  annual_yield       = sites[[growing_site]]$annual_yield,   # t/ha
   perennial_yield    = 0.5,   # t/ha, assumed: wild parents give little grain
-  annual_survival    = 0.005, # assumed: near zero, as no RD23 plant regrew in Laos
+  annual_survival    = sites[[growing_site]]$annual_survival,   # at each regrowth
   perennial_survival = 0.98,  # assumed: wild parents almost always regrow
 
   # --- Genetic variation, apart from the difference between the parents ---
-  yield_variance    = from_table("yield_first_crop_var_genotype"),
+  yield_variance    = sites[[growing_site]]$yield_variance,
   regrowth_variance = from_table("regrowth_ability_var"),
 
   # --- Regrowth ---
@@ -82,8 +96,8 @@ settings <- list(
   # --- Field trial ---
   reps           = 3,
   plants_per_rep = 100,       # assumed
-  gxe_variance   = from_table("yield_first_crop_var_gxe"),
-  error_variance = from_table("yield_first_crop_var_error"),
+  gxe_variance   = sites[[growing_site]]$gxe_variance,
+  error_variance = sites[[growing_site]]$error_variance,
 
   # --- Genome ---
   n_chromosomes      = from_table("n_chromosomes"),

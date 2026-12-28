@@ -8,7 +8,7 @@
 # beside it in the same season, relative to the first harvest. This removes the
 # differences between seasons and years, which the model does not include.
 #
-# What is not tested: yield in t/ha (the model uses Laos yields), and the genetic
+# What is not tested: yield in t/ha, and the genetic
 # part of the model. PR23's survival is taken from the trial, not predicted.
 
 source("../shared/perennial.R")

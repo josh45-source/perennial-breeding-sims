@@ -26,7 +26,7 @@ setting, regrown crops keep about half as much yield as PR23 did in China. See
 | [`06_compare.R`](06_compare.R) | Compares three breeding strategies on the same budget |
 | `strategy_a_field.R`, `strategy_b_backcross.R`, `strategy_c_genomic.R` | One script for each strategy |
 | [`breeding_steps.R`](breeding_steps.R) | Crossing, trials, genotyping and their costs, shared by the strategies |
-| [`data/`](data/) | The Laos trial data and PR23 yields, with credit and known problems |
+| [`data/`](data/) | The Laos and Yunnan trial data and PR23 yields, with credit and known problems |
 
 The regrowth, survival and trait functions are in [`shared/`](../shared/), so
 other crops can use them.
@@ -68,23 +68,25 @@ test for assumed values.
 
 ![Grain yield and share of plants alive over five harvests](results/example.png)
 
-Averages of 10 runs, with a correlation of 0.3. "Best tenth" means the new lines
+Averages of 10 runs, with a correlation of 0.1. "Best tenth" means the new lines
 with the highest total recorded yield over the five harvests. The numbers are in
 [`example_harvests.csv`](results/example_harvests.csv).
 
-The same five years with each growing site, for a correlation of 0.3:
+The same five years with each growing site, for a correlation of 0.1:
 
 | | Laos, 5 harvests | Irrigated, 10 harvests |
 |---|---|---|
-| Perennial parents, second harvest | 0.25 t/ha | 0.45 t/ha |
-| Best tenth of new lines, second harvest | 0.40 t/ha | 1.38 t/ha |
-| Best tenth of new lines, total | 3.42 t/ha | 7.54 t/ha |
-| Best tenth of new lines, plants alive at the end | 36% | 21% |
+| Perennial parents, second harvest | 0.24 t/ha | 0.49 t/ha |
+| Best tenth of new lines, second harvest | 0.36 t/ha | 4.12 t/ha |
+| Best tenth of new lines, total | 3.23 t/ha | 28.69 t/ha |
+| Best tenth of new lines, plants alive at the end | 33% | 46% |
 
 The irrigated numbers are in
-[`example_irrigated_harvests.csv`](results/example_irrigated_harvests.csv). Plants
-face the same risk at each harvest in both cases, so ten harvests leave fewer alive.
-The best tenth is chosen separately for each site.
+[`example_irrigated_harvests.csv`](results/example_irrigated_harvests.csv). First
+crops on irrigated land are about 2.4 times as large, because annual rice yields 7.8 t/ha
+there and 2.9 t/ha in Laos. The best tenth is chosen separately for each site. On
+irrigated land regrown crops make up most of the total, so the lines chosen are those
+that survive well.
 
 The correlation you set is not the one you see in the new lines
 ([`example_correlations.csv`](results/example_correlations.csv)):
@@ -92,7 +94,7 @@ The correlation you set is not the one you see in the new lines
 | Correlation set | Correlation seen in new lines |
 |---|---|
 | -0.4 | -0.53 |
-| 0.3 | -0.01 |
+| 0.1 | -0.15 |
 | 0.7 | 0.28 |
 
 Yield genes come mostly from the annual parent and regrowth genes from the
@@ -130,14 +132,18 @@ Limits of this check:
 - Menglian and Xinping are other sites in the same experiment with the same
   variety. They are a partial test, not an independent one. The irrigated
   setting is fitted to PR23, so these results can't confirm it.
-- PR23 is one selected variety. The irrigated setting still uses first-crop yields and
-  plant survival from Laos.
+- PR23 is one selected variety. In the irrigated setting, first-crop yields come from
+  other trials in Yunnan, and the survival of perennial lines still comes from Laos.
 
 Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
 [`validation.csv`](results/validation.csv) and
 [`validation_errors.csv`](results/validation_errors.csv).
 
 ## Comparing breeding strategies
+
+> **These results are out of date and will be replaced.** They were made with a middle
+> correlation of 0.3, now 0.1, and with Laos first-crop yields and annual survival at the
+> irrigated site. The Laos and poor-season results at -0.4 and 0.7 are not affected.
 
 ![Total yield of the best lines from each strategy, by growing site and correlation](results/compare.png)
 
@@ -211,8 +217,17 @@ to update the tables and the figure.
 
 ## Main assumptions
 
-- **The correlation between yield and regrowth is not known.** Test the whole
-  range from -0.4 to 0.7.
+- **The correlation between yield and regrowth is not known.** The middle value, 0.1,
+  is close to what 12 lines in Laos (0.26) and 21 lines in Yunnan (-0.04) show together:
+  0.06, with a 95% interval from -0.31 to 0.41. These are links between line averages, not
+  genetic correlations. Test the whole range from -0.4 to 0.7.
+- **First-crop yields differ between the growing sites.** The irrigated setting uses
+  trials in Yunnan: 7.8 t/ha for annual rice, and lines that vary about nine times as much
+  (variance 1.41, against 0.16 in Laos). The 21 lines are breeders' lines, and all were
+  measured in one season.
+- **Annual rice sometimes regrows on irrigated land.** 12% of RD23 plants regrew on
+  average, but this comes from two of seven sites (65% and 17%). None regrew at the
+  other five.
 - **Regrown crops keep little yield in the Laos setting.** The relationship comes from 10 lines at one
   site in Laos, where regrown crops averaged 37% of the first crop. PR23 kept 86%
   in its second year at an irrigated site in China, and the check above shows the
@@ -222,7 +237,7 @@ to update the tables and the figure.
   `growing_site` to `"poor"` to use this in every year, as a worst case. The value is in
   `parameters.csv` as `regrowth_kept_mean_poor_season`, and is not averaged with the 37%
   because the average would describe neither site.
-- **The parents are partly guessed.** Annual yield comes from one variety, RD23.
+- **The parents are partly guessed.** Annual yield and survival come from one variety, RD23.
   The yield and survival of the perennial parents are assumed.
 - **Not modelled:** sterility of the F1 plants, differences between sites, pests
   and cold. Survival does not fall with age unless you set `ageing`.
