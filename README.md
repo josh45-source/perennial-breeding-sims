@@ -82,10 +82,10 @@ Please cite their work if you use this repository:
 
 - Gaynor, R. C., Gorjanc, G., & Hickey, J. M. (2021). AlphaSimR: an R package
   for breeding program simulations. *G3: Genes, Genomes, Genetics*, 11(2),
-  jkaa017. https://doi.org/10.1093/g3journal/jkaa017
+  jkaa017. <https://doi.org/10.1093/g3journal/jkaa017>
 - Bančič, J., Greenspoon, P., Gaynor, R. C., & Gorjanc, G. (2025). Plant
   breeding simulations with AlphaSimR. *Crop Science*, 65(1), e21312.
-  https://doi.org/10.1002/csc2.21312
+  <https://doi.org/10.1002/csc2.21312>
 
 [`REFERENCES.md`](REFERENCES.md) lists every paper and dataset used, with links and data
 licences.
