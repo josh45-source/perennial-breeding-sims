@@ -1,0 +1,53 @@
+{%- comment -%}
+Shows sections of a Markdown file from this repository.
+  file:     path of the file from the repository folder
+  folder:   folder of that file, ending in "/", or empty
+  sections: names of its "##" sections, separated by "|"
+Links to files go to GitHub, and links to pages of this website stay here.
+{%- endcomment -%}
+{%- capture text %}{% include {{ include.file }} %}{% endcapture -%}
+{%- capture gap %}
+## {% endcapture -%}
+{%- assign parts = text | split: gap -%}
+{%- assign wanted = include.sections | split: "|" -%}
+{%- capture chosen -%}
+{%- for name in wanted -%}
+{%- assign found = false -%}
+{%- for part in parts offset: 1 -%}
+{%- assign lines = part | newline_to_br | split: "<br />" -%}
+{%- assign heading = lines[0] | strip -%}
+{%- if heading == name -%}
+{%- assign found = true %}
+
+## {{ part }}
+{% endif -%}
+{%- endfor -%}
+{%- unless found %}
+
+**Section missing from {{ include.file }}: {{ name }}**
+{% endunless -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign github = "https://github.com/" | append: site.repository | append: "/blob/main/" | append: include.folder -%}
+{%- assign results = "/results/" | relative_url -%}
+{%- assign methods = "/methods/" | relative_url -%}
+{%- assign references = "/references/" | relative_url -%}
+{%- assign images = "/" | append: include.folder | relative_url -%}
+{%- capture to_methods %}="{{ methods }}#how-it-works"{% endcapture -%}
+{%- capture to_results %}="{{ results }}{% endcapture -%}
+{%- capture to_references %}="{{ references }}"{% endcapture -%}
+{%- capture to_image %}src="{{ images }}{% endcapture -%}
+{%- capture to_github %}href="{{ github }}{% endcapture -%}
+{%- assign html = chosen | markdownify
+  | replace: '="rice/README.md#how-it-works"', to_methods
+  | replace: '="rice/README.md', to_results
+  | replace: '="REFERENCES.md"', to_references
+  | replace: 'src="', to_image
+  | replace: 'href="http', 'HREF="http'
+  | replace: 'href="/', 'HREF="/'
+  | replace: 'href="#', 'HREF="#'
+  | replace: 'href="', to_github
+  | replace: 'HREF="', 'href="'
+  | replace: '<table>', '<div class="table"><table>'
+  | replace: '</table>', '</table></div>' -%}
+{{ html }}

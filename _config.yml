@@ -1,0 +1,31 @@
+# Settings for the project website (GitHub Pages). See website/README.md.
+title: perennial-breeding-sims
+description: Open simulations for breeding perennial crops, starting with rice
+repository: josh45-source/perennial-breeding-sims
+theme: null
+
+layouts_dir: website/_layouts
+# Lets the pages in website/ reuse text from the README files.
+includes_dir: .
+
+defaults:
+  - scope: {path: website}
+    values: {layout: page}
+
+# Only the pages in website/ and the charts are published. Everything else is
+# read on GitHub.
+exclude:
+  - README.md
+  - REFERENCES.md
+  - CITATION.cff
+  - LICENSE
+  - docs/
+  - shared/
+  - tests/
+  - rice/*.R
+  - rice/*.csv
+  - rice/*.md
+  - rice/data/
+  - rice/results/*.csv
+  - website/README.md
+  - website/sections.html
