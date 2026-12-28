@@ -35,7 +35,9 @@ follow_harvests <- function(id, first_yield, ability, s) {
     if (h > 1) {
       ability_now <- ability - s$ageing * (h - 2)
       alive[] <- rbinom(n * s$reps, alive, rep(pnorm(ability_now), s$reps))
-      kept    <- fraction_kept(ability_now, s$kept_intercept, s$kept_slope)
+      # Older plants also lose vigour: they yield less, but survive as before.
+      kept    <- fraction_kept(ability_now, s$kept_intercept - s$vigour_loss * (h - 2),
+                               s$kept_slope)
     }
     stand  <- alive / s$plants_per_rep
     effect <- kept * stand_effect(stand, s$full_yield_stand)

@@ -11,20 +11,22 @@ from_table <- function(name) {
   value
 }
 
-# Where the crop grows. This sets the yield kept by regrown crops and the number
-# of harvests a year:
+# Where the crop grows. This sets the yield kept by regrown crops, how fast it falls
+# with age, and the number of harvests a year:
 #   "laos"       dry Laos site, one harvest a year
 #   "irrigated"  irrigated land as in Yunnan, China, two harvests a year. The yield
-#                kept is fitted to PR23 at one site (see 05_validate.R), so PR23
-#                can no longer confirm it.
+#                kept and the loss of vigour are fitted to PR23 at one site (see
+#                05_validate.R), so PR23 can no longer confirm them.
 # First-crop yields and plant survival come from Laos in both cases.
 growing_site <- "laos"
 
 sites <- list(
   laos      = list(harvests_per_year = 1,
-                   kept_intercept = from_table("regrowth_kept_intercept")),
+                   kept_intercept = from_table("regrowth_kept_intercept"),
+                   vigour_loss = 0),   # not known: Laos had only one regrown crop
   irrigated = list(harvests_per_year = 2,
-                   kept_intercept = from_table("regrowth_kept_intercept_irrigated"))
+                   kept_intercept = from_table("regrowth_kept_intercept_irrigated"),
+                   vigour_loss = from_table("regrowth_vigour_loss_irrigated"))
 )
 if (!growing_site %in% names(sites)) stop("growing_site must be one of: ", toString(names(sites)))
 
@@ -63,6 +65,9 @@ settings <- list(
   kept_intercept = sites[[growing_site]]$kept_intercept,
   kept_slope     = from_table("regrowth_kept_slope"),
   ageing         = 0,         # assumed; ability lost at each regrowth after the first
+  # Taken off the normal score above at each regrowth after the first. Unlike ageing,
+  # it lowers yield but not survival.
+  vigour_loss    = sites[[growing_site]]$vigour_loss,
   # Surviving plants fill the gaps until this share of the plants is left. Based
   # on Zhang et al. 2023: yield held while the regrowth rate stayed above 75%.
   full_yield_stand = 0.75,

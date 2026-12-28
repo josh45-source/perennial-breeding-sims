@@ -6,7 +6,7 @@ source("shared/traits.R")
 near <- function(x, y, tolerance = 1e-8) all(abs(x - y) < tolerance)
 
 base <- list(years = 5, harvests_per_year = 1, reps = 3, plants_per_rep = 100,
-             kept_intercept = -1.25, kept_slope = 0.6, ageing = 0, full_yield_stand = 0.75,
+             kept_intercept = -1.25, kept_slope = 0.6, ageing = 0, vigour_loss = 0, full_yield_stand = 0.75,
              gxe_variance = 0.06, error_variance = 0.15)
 
 # Lost plants cost nothing down to the threshold, then yield falls in proportion.
@@ -36,6 +36,12 @@ set.seed(1)
 aged <- follow_harvests(1:2000, rep(2, 2000), rep(1, 2000), modifyList(base, list(ageing = 0.5)))
 aged <- tapply(aged$stand, aged$harvest, mean)
 stopifnot(near(aged[2], pnorm(1), 0.005), near(aged[3], pnorm(1) * pnorm(0.5), 0.005))
+
+# Loss of vigour lowers the yield of each regrown crop after the first, but not survival.
+set.seed(1)
+tired <- follow_harvests("a", 2, 20, modifyList(base, list(kept_intercept = 0, kept_slope = 0,
+                                                           vigour_loss = 0.5)))
+stopifnot(near(tired$yield, 2 * c(1, pnorm(-0.5 * 0:3))), near(tired$stand, 1))
 
 # Two harvests a year give twice as many harvests, numbered in the right year.
 x <- follow_harvests("a", 2, 1, modifyList(base, list(harvests_per_year = 2)))

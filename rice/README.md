@@ -4,10 +4,11 @@ A first simulation of perennial rice. It creates virtual annual and perennial
 parents, crosses them, and follows yield, regrowth and plant survival over five
 harvests from one planting.
 
-**It does not match field results yet**, so don't use it to choose a breeding
-strategy. With the default Laos setting, regrown crops keep about half as much
-yield as the perennial variety PR23 did in China. The irrigated setting is closer,
-but it misses the late decline. See [Check against PR23](#check-against-pr23).
+**It has been checked against only one variety, PR23**, so don't use it to choose a
+breeding strategy yet. With the irrigated setting, the model follows PR23's yield
+well at the site used to fit it and less well at two others. With the default Laos
+setting, regrown crops keep about half as much yield as PR23 did in China. See
+[Check against PR23](#check-against-pr23).
 
 ## Files
 
@@ -69,9 +70,9 @@ The same five years with each growing site, for a correlation of 0.3:
 
 | | Laos, 5 harvests | Irrigated, 10 harvests |
 |---|---|---|
-| Perennial parents, second harvest | 0.25 t/ha | 0.38 t/ha |
-| Best tenth of new lines, second harvest | 0.40 t/ha | 0.94 t/ha |
-| Best tenth of new lines, total | 3.42 t/ha | 6.87 t/ha |
+| Perennial parents, second harvest | 0.25 t/ha | 0.45 t/ha |
+| Best tenth of new lines, second harvest | 0.40 t/ha | 1.38 t/ha |
+| Best tenth of new lines, total | 3.42 t/ha | 7.54 t/ha |
 | Best tenth of new lines, plants alive at the end | 36% | 21% |
 
 The irrigated numbers are in
@@ -102,18 +103,19 @@ values are from Zhang et al. (2023). Averages over the regrown harvests:
 
 | Site | PR23 in the field | Laos setting | Irrigated setting |
 |---|---|---|---|
-| Mengzhe (used to fit) | 0.69 | 0.42 | 0.70 |
-| Menglian (test) | 0.87 | 0.40 | 0.68 |
-| Xinping (test) | 0.80 | 0.40 | 0.68 |
+| Mengzhe (used to fit) | 0.69 | 0.42 | 0.69 |
+| Menglian (test) | 0.87 | 0.40 | 0.73 |
+| Xinping (test) | 0.80 | 0.40 | 0.71 |
 
-- **With the Laos setting, regrown crops lose too much yield.** The irrigated setting
-  raises `kept_intercept` from -1.25 to -0.52. That closes the gap at Mengzhe and more
-  than half of it at the other two sites.
-- **The model misses the late decline.** At Mengzhe, PR23 fell to 0.38 by the tenth
-  harvest, while the irrigated setting stays at 0.66. Setting `ageing` to 0.12, with two
-  other values refitted, follows that drop, but it then loses plants faster than
-  PR23 did. The other sites declined at different times, so
-  `ageing` is still 0.
+- **With the Laos setting, regrown crops lose too much yield.**
+- **The irrigated setting has two fitted values.** `kept_intercept` rises from -1.25 to
+  0.11, so the first regrown crop keeps more yield. `vigour_loss` is 0.15, so each
+  later crop yields a little less, while plants survive as before.
+- **It follows most of the late decline.** At Mengzhe, PR23 fell to 0.38 by the tenth
+  harvest and the model falls to 0.46. The typical error is 0.06 there, 0.16 at
+  Menglian and 0.19 at Xinping, where yields went up and down.
+- **`ageing` is still 0.** Using it instead gives similar yields, but it loses plants
+  faster than PR23 did.
 
 Limits of this check:
 
