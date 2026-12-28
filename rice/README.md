@@ -141,79 +141,104 @@ Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
 
 ## Comparing breeding strategies
 
-> **These results are out of date and will be replaced.** They were made with a middle
-> correlation of 0.3, now 0.1, and with Laos first-crop yields and annual survival at the
-> irrigated site. The Laos and poor-season results at -0.4 and 0.7 are not affected.
-
-![Total yield of the best lines from each strategy, by growing site and correlation](results/compare.png)
-
-True yield in t/ha added up over five years from one planting, for the best five lines
-of each strategy. Averages of 100 repeats with 95% confidence intervals. The dashed line
-is annual rice planted once. **The vertical scales differ.**
-
 - **A: field selection.** Two rounds of repeated harvests in the field, no markers.
 - **B: backcross with markers.** The best lines are crossed back to annual rice, and
   markers are used to keep regrowth.
 - **C: genomic selection.** Markers are used to choose for yield and regrowth together.
 
-Each strategy may spend US$ 31,318, the average cost of a rice breeding pipeline in four
-countries, and takes 12 years (9 on irrigated land, where trials are faster).
+All three get the same resources, enough for about 3,000 plot harvests, and the same time:
+12 years, or 9 on irrigated land, where trials are faster. A spends everything on plots.
+B and C spend about a quarter on genotyping 790 plants.
+
+![Total yield of the best lines from each strategy, with many small genes or two large genes for regrowth](results/compare_large_genes.png)
+
+True yield in t/ha added up over five years from one planting, for the best five lines
+of each strategy. Averages of 100 repeats with 95% confidence intervals. The dashed line
+is annual rice planted once. **The vertical scales differ between sites.**
 
 ### Which differences hold
 
-| | Laos | Irrigated | Poor regrowth every year |
+- **Holds in almost every case: genomic selection comes first or shares first place.** It
+  was never clearly behind field selection. It was clearly behind the backcross in one case:
+  poor regrowth every year, two large genes, a correlation of -0.4 and lines chosen by
+  total yield.
+- **Depends on the genes: the place of the backcross.** With many small genes for regrowth,
+  it came last at every site, apart from one tie with A. With two large genes that carry 80%
+  of the difference between the parents, it matched or slightly passed field selection in
+  Laos and beat it on irrigated land. With five, it was behind A in Laos and level with it or ahead on
+  irrigated land.
+- **Does not hold: beating annual rice replanted for every harvest.** Without counting the
+  cost of replanting, that would give 14.6 t/ha in five years in Laos and 77.9 t/ha on
+  irrigated land. The best strategy gave 12.4 and 76.1 t/ha. With poor regrowth every year,
+  some strategies gave less than annual rice planted once.
+
+**How many genes control regrowth in rice is not settled.** Hu et al. (2003,
+[doi 10.1073/pnas.0630531100](https://doi.org/10.1073/pnas.0630531100)) found two main genes
+for rhizomes, and 16 regions that affect them. Rhizomes are not the same as regrowth. In the
+model the large genes simply add up, while those two genes only work together.
+
+Average difference in t/ha, with a correlation of 0.1. "n.c." means not clear: the 95%
+confidence interval includes zero.
+
+| Genes for regrowth | | Laos | Irrigated | Poor regrowth every year |
+|---|---|---|---|---|
+| Many small | C minus A | +1.3 | +8.0 | +0.5 |
+| Many small | B minus A | -1.4 | -3.7 | -0.2 |
+| Two large | C minus A | +1.0 | +6.5 | +0.8 |
+| Two large | B minus A | +0.3 | +3.6 | n.c. |
+| Five large | C minus A | +1.5 | +8.7 | +1.1 |
+| Five large | B minus A | -0.6 | n.c. | -0.3 |
+
+All cases and correlations are in [`compare.csv`](results/compare.csv) and
+[`compare_differences.csv`](results/compare_differences.csv).
+
+Both marker strategies use up more diversity: in Laos at 0.1, with many small genes, the
+lines in the final trial keep 72% (C) and 68% (B) of the gene diversity of the first lines,
+against 87% for A.
+
+### Two ways to choose lines
+
+![Total yield of the best lines, with two ways of choosing lines before the final trial](results/compare.png)
+
+Before the final trial, lines can be chosen by first-crop yield and regrowth, counted
+equally, or by total yield in the first trial. Neither is known to be the better choice for a
+breeder, so both are shown. Choosing by total yield mostly makes C's lead over A smaller. In
+Laos with many small genes:
+
+| C minus A, t/ha | -0.4 | 0.1 | 0.7 |
 |---|---|---|---|
-| C minus A, correlation -0.4 | +0.9 | +2.4 | no clear difference |
-| C minus A, correlation 0.3 | +1.4 | +4.2 | +0.7 |
-| C minus A, correlation 0.7 | +1.7 | +4.4 | +1.0 |
-| B minus A, correlation -0.4 | -0.9 | -3.1 | -0.3 |
-| B minus A, correlation 0.3 | -1.6 | -4.7 | -0.3 |
-| B minus A, correlation 0.7 | -1.8 | -5.7 | -0.4 |
+| Yield and regrowth equally | +0.9 | +1.3 | +1.7 |
+| Total yield | n.c. | +0.3 | +0.9 |
 
-- **Holds everywhere tested: the backcross comes last.** Its lines give about the same
-  first crop as those of A and C, but fewer plants survive: 39% after five harvests in Laos,
-  against 70% for A and 86% for C (correlation 0.3).
-- **Holds in most cases: genomic selection comes first.** There is no clear difference
-  from field selection when yield and regrowth work against each other (-0.4) and either
-  regrowth is poor every year or lines are chosen by total yield (see below).
-- **Does not hold: beating annual rice.** With poor regrowth every year and a correlation
-  of -0.4, all three give less in five years than annual rice planted once.
-- **Annual rice replanted every year is not shown.** It would give 14.6 t/ha in five years
-  in Laos, more than any strategy there (9.2 at most). The model leaves out the cost of replanting.
-
-Both marker strategies use up more diversity: at 0.3 in Laos, the lines in the final trial
-keep 72% (C) and 71% (B) of the gene diversity of the first lines, against 87% for A.
+The text and tables above use the first way unless they say otherwise. To change it, set
+`choose_by` in [`settings.R`](settings.R).
 
 ### Checks
 
-Each check changes one assumption in Laos ([`compare_checks.csv`](results/compare_checks.csv)).
-The backcross came last in all of them.
-
-- **How lines are chosen matters most.** By default, first-crop yield and regrowth count
-  equally before the final trial. If lines are chosen by total yield in the first trial
-  instead, C's lead over A shrinks to 0.0, 0.5 and 0.9 t/ha at -0.4, 0.3 and 0.7.
-- **Little changes** with plots at half or double the price (with fewer genotyped plants
-  and a smaller final trial at double), another split of A's plots, fewer
-  genotyped plants, or a larger final trial. C stays ahead of A by 0.8 to 2.1 t/ha.
-- **A second backcross makes B worse.**
+- **Annual rice that almost never regrows (0.5% instead of 12%) on irrigated land.** The
+  order stays the same. With many small genes the backcross falls further behind A, by 7
+  to 14 t/ha. With two large genes it still beats A, by 3 to 5 t/ha.
+- **Resources and sizes, in Laos with many small genes.** The order stays the same with
+  plots at half or double the cost (with fewer genotyped plants and a smaller final trial at
+  double), another split of A's plots, fewer genotyped plants, or a larger final trial.
+- **A second backcross makes B worse**, also with large genes.
 
 ### Limits
 
-- **Regrowth is controlled by thousands of small genes in this model.** If a few large
-  genes matter most, markers could keep them through a backcross more easily, and B
-  could do much better. This has not been tested.
-- **Regrowth is easy to measure here.** Trials have 300 plants of each line and
-  plant survival has no differences between sites or years, which helps all strategies.
-- **The cost of a plot and all population sizes are assumed.** The budget and the
-  cost of genotyping and selfing are published.
-- **The strategies are simple versions.** None has been tuned to do its best.
+- **Costs are assumptions, not the cost of a real programme.** They are only there to give
+  each strategy the same resources. What matters most is the cost of a plot compared with
+  genotyping a plant, and here they are about equal.
+- **Regrowth is easy to measure here.** Trials have 300 plants of each line and plant
+  survival has no differences between sites or years, which helps all strategies.
+- **The strategies are simple versions with assumed sizes.** None has been tuned to do its
+  best.
 
 ### Run it
 
-`Rscript 06_compare.R` takes about 15 minutes on 3 cores. For a quick try with 4
-repeats, run `Rscript 06_compare.R 4`, which overwrites the results. Budget, costs and
-sizes are at the end of [`settings.R`](settings.R). After changing any value, run it again
-to update the tables and the figure.
+`Rscript 06_compare.R` takes about 35 minutes on 4 cores. For a quick try with 4 repeats,
+run `Rscript 06_compare.R 4`, which overwrites the results. Costs and sizes are at the end
+of [`settings.R`](settings.R). After changing any value, run it again to update the tables and
+the figures.
 
 ## Main assumptions
 

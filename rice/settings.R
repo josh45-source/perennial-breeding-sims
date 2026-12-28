@@ -80,6 +80,12 @@ settings <- list(
   yield_variance    = sites[[growing_site]]$yield_variance,
   regrowth_variance = from_table("regrowth_ability_var"),
 
+  # --- Genes for regrowth ---
+  # 0 spreads the difference between the parents over all genes. With a number such as
+  # 2, that many large genes carry the share below, and all other genes carry the rest.
+  large_regrowth_genes = 0,
+  large_regrowth_share = 0.8, # assumed
+
   # --- Regrowth ---
   # Fraction of first-crop yield kept = pnorm(intercept + slope * ability).
   # The slope comes from one dry Laos site and is used for both. Low confidence.
@@ -113,13 +119,17 @@ settings <- list(
 )
 
 # --- Breeding strategies, used by 06_compare.R --------------------------------
-# All strategies get the same budget and the same number of years. Money left after
+# All strategies get the same resources and the same number of years. What is left after
 # crossing, genotyping and the final trial goes into the first trial.
+#
+# THE COSTS ARE ASSUMPTIONS. They only make the strategies comparable and are not the
+# cost of a real programme. What matters is their size relative to each other, above
+# all a plot compared with genotyping a plant. Replace them with your own if you can.
 breeding <- list(
-  budget         = from_table("breeding_budget"),   # US$ for the whole programme
+  budget         = from_table("breeding_budget"),   # US$ for the whole programme, assumed
   cost_plot      = from_table("cost_plot"),         # per plot and harvest, assumed
-  cost_genotype  = from_table("cost_genotype"),     # per plant
-  cost_line      = from_table("cost_line"),         # per line
+  cost_genotype  = from_table("cost_genotype"),     # per plant, a published price
+  cost_line      = from_table("cost_line"),         # per line, a published price
   cost_cross     = from_table("cost_cross"),        # per cross, assumed
 
   trial_harvests       = 3,     # assumed; harvests in each trial. The aim is yield over
@@ -129,7 +139,8 @@ breeding <- list(
   #   "equal"  first-crop yield and regrowth count equally, each in units of its own
   #            spread between lines
   #   "total"  total yield over the harvests of the first trial decides
-  # The final trial always goes by total yield. See "Checks" in README.md.
+  # The final trial always goes by total yield. See "Two ways to
+  # choose lines" in README.md.
   choose_by      = "equal",     # assumed
   n_parents      = 10,          # assumed; lines crossed after the first trial
   n_crosses      = 20,          # assumed; crosses in each round of crossing
