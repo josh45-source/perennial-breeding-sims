@@ -22,6 +22,7 @@
 "regrowth_ability_mean",1.41,,,"normal score","calculated","Laos trial data, doi 10.17632/7dr2kxzdyb.1","medium","Survival of 12 lines as qnorm(proportion)"
 "regrowth_ability_var",0.335,0.168,0.965,"normal score^2","calculated","Laos trial data, doi 10.17632/7dr2kxzdyb.1","low","Between lines; includes measurement error"
 "regrowth_kept_mean",0.368,,,"ratio","calculated","Laos trial data, doi 10.17632/7dr2kxzdyb.1","low","Regrown yield over first-crop yield, Na Pok 2012 over 2011, 10 lines; far below PR23 in China"
+"regrowth_kept_mean_poor_season",0.066,,,"ratio","calculated","Laos trial data, doi 10.17632/7dr2kxzdyb.1; Samson et al. 2018, doi 10.1017/S0014479717000266","low","Phonengam, published 2012 mean (0.17 t/ha) over 2011 yield in the file; not used by the model"
 "regrowth_kept_intercept",-1.249,-2.068,-0.43,"normal score","calculated","Laos trial data, doi 10.17632/7dr2kxzdyb.1","low","Fraction kept = pnorm(intercept + slope * regrowth ability)"
 "regrowth_kept_slope",0.588,0.043,1.132,"normal score","calculated","Laos trial data, doi 10.17632/7dr2kxzdyb.1","low","As above; fitted to 10 line averages at one site"
 "regrowth_kept_intercept_irrigated",-0.52,,,"normal score","calculated","Zhang et al. 2023, doi 10.1038/s41893-022-00997-3","low","Fitted to PR23 at Mengzhe with the Laos slope; irrigated, two harvests a year"

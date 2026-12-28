@@ -137,6 +137,11 @@ Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
   site in Laos, where regrown crops averaged 37% of the first crop. PR23 kept 86%
   in its second year at an irrigated site in China, and the check above shows the
   model loses too much yield.
+- **A poor season can be much worse.** At Phonengam, the other Laos site with regrown
+  crops in 2012, they gave only about 7% of the first crop. The model does not
+  include such seasons. The value is in `parameters.csv` as
+  `regrowth_kept_mean_poor_season`, and is not averaged with the 37%
+  because the average would describe neither site.
 - **The parents are partly guessed.** Annual yield comes from one variety, RD23.
   The yield and survival of the perennial parents are assumed.
 - **Not modelled:** sterility of the F1 plants, differences between sites, pests
