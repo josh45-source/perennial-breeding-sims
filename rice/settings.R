@@ -17,7 +17,9 @@ from_table <- function(name) {
 #   "irrigated"  irrigated land as in Yunnan, China, two harvests a year. The yield
 #                kept and the loss of vigour are fitted to PR23 at one site (see
 #                05_validate.R), so PR23 can no longer confirm them.
-# First-crop yields and plant survival come from Laos in both cases.
+#   "poor"       as "laos", but regrown crops keep only the 6.6% seen at Phonengam in
+#                2012, in every year. A worst case, not a forecast.
+# First-crop yields and plant survival come from Laos in all cases.
 growing_site <- "laos"
 
 sites <- list(
@@ -26,7 +28,12 @@ sites <- list(
                    vigour_loss = 0),   # not known: Laos had only one regrown crop
   irrigated = list(harvests_per_year = 2,
                    kept_intercept = from_table("regrowth_kept_intercept_irrigated"),
-                   vigour_loss = from_table("regrowth_vigour_loss_irrigated"))
+                   vigour_loss = from_table("regrowth_vigour_loss_irrigated")),
+  poor      = list(harvests_per_year = 1,
+                   # so that a line of average regrowth ability in Laos keeps 6.6%
+                   kept_intercept = qnorm(from_table("regrowth_kept_mean_poor_season")) -
+                     from_table("regrowth_kept_slope") * from_table("regrowth_ability_mean"),
+                   vigour_loss = 0)
 )
 if (!growing_site %in% names(sites)) stop("growing_site must be one of: ", toString(names(sites)))
 
@@ -89,4 +96,39 @@ settings <- list(
   split_generations    = 1000, # assumed; time since the two groups separated
 
   threads = 2
+)
+
+# --- Breeding strategies, used by 06_compare.R --------------------------------
+# All strategies get the same budget and the same number of years. Money left after
+# crossing, genotyping and the final trial goes into the first trial.
+breeding <- list(
+  budget         = from_table("breeding_budget"),   # US$ for the whole programme
+  cost_plot      = from_table("cost_plot"),         # per plot and harvest, assumed
+  cost_genotype  = from_table("cost_genotype"),     # per plant
+  cost_line      = from_table("cost_line"),         # per line
+  cost_cross     = from_table("cost_cross"),        # per cross, assumed
+
+  trial_harvests       = 3,     # assumed; harvests in each trial. The aim is yield over
+                                # settings$years, so a trial sees only part of it
+  generations_per_year = 2,     # assumed; crossing or selfing. Seck et al. 2024 use up to 4
+  # How lines are chosen before the final trial, the same way in all strategies:
+  #   "equal"  first-crop yield and regrowth count equally, each in units of its own
+  #            spread between lines
+  #   "total"  total yield over the harvests of the first trial decides
+  # The final trial always goes by total yield. See "Checks" in README.md.
+  choose_by      = "equal",     # assumed
+  n_parents      = 10,          # assumed; lines crossed after the first trial
+  n_crosses      = 20,          # assumed; crosses in each round of crossing
+  n_released     = 5,           # assumed; lines chosen after the final trial
+
+  # Strategy A: share of the trial money spent on the first of its two trials
+  field_first_share = 0.5,      # assumed
+  # Strategies B and C
+  candidates     = 300,         # assumed; plants genotyped in each of two rounds
+  selected       = 20,          # assumed; plants kept from the first round
+  final_lines    = 50,          # assumed; lines in the final trial
+  markers_per_chromosome = from_table("markers_per_chromosome"),
+  # Strategy B only
+  backcrosses      = 1,         # 1 or 2 crosses to annual rice after the first trial
+  n_annual_parents = 5          # assumed; best annual parents in a one-harvest trial
 )

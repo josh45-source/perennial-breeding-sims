@@ -11,8 +11,8 @@ make_lines <- function(annual, perennial, s, SP) {
   list(f1 = f1, lines = lines)
 }
 
-# Returns the simulation parameters and four populations: annual, perennial,
-# f1 and lines. Real annual x perennial F1 plants are partly sterile; that is
+# Returns the simulation parameters, the positions of the genes, and four
+# populations: annual, perennial, f1 and lines. Real annual x perennial F1 plants are partly sterile; that is
 # not modelled.
 make_rice <- function(s) {
   # Two groups of rice that separated some generations ago.
@@ -44,6 +44,6 @@ make_rice <- function(s) {
 
   annual    <- resetPop(annual, simParam = SP)
   perennial <- resetPop(perennial, simParam = SP)
-  c(list(SP = SP, annual = annual, perennial = perennial),
+  c(list(SP = SP, genes = genes, annual = annual, perennial = perennial),
     make_lines(annual, perennial, s, SP))
 }

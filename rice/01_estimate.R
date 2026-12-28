@@ -81,6 +81,8 @@ laos  <- "Laos trial data, doi 10.17632/7dr2kxzdyb.1"
 china <- "Zhang et al. 2023, doi 10.1038/s41893-022-00997-3"
 paper <- "Samson et al. 2018, doi 10.1017/S0014479717000266"
 irri  <- "Seck et al. 2024, doi 10.3389/fpls.2024.1488814"
+costs <- "Katiyar et al. 2025, doi 10.3389/fpls.2025.1681605"
+eib   <- "CGIAR Excellence in Breeding, 2022 prices, https://excellenceinbreeding.org/node/178"
 
 # est is one value, or c(low, value, high)
 p <- function(parameter, est, unit, basis, source, confidence, note) {
@@ -141,7 +143,7 @@ out <- rbind(
     "Regrown yield over first-crop yield, Na Pok 2012 over 2011, 10 lines; far below PR23 in China"),
   p("regrowth_kept_mean_poor_season", kept_mean_poor, "ratio", "calculated",
     paste0(laos, "; ", paper), "low",
-    "Phonengam, published 2012 mean (0.17 t/ha) over 2011 yield in the file; not used by the model"),
+    "Phonengam, published 2012 mean (0.17 t/ha) over 2011 yield in the file; used only by the poor-season growing site"),
   p("regrowth_kept_intercept", c(ci3[1, 1], coef(fit3)[1], ci3[1, 2]), "normal score",
     "calculated", laos, "low", "Fraction kept = pnorm(intercept + slope * regrowth ability)"),
   p("regrowth_kept_slope", c(ci3[2, 1], coef(fit3)[2], ci3[2, 2]), "normal score", "calculated",
@@ -154,7 +156,21 @@ out <- rbind(
 
   do.call(rbind, lapply(2:5, function(y)
     p(paste0("pr23_yield_year", y, "_vs_year1"), pr23_rel[y], "ratio", "calculated",
-      china, "medium", "One variety at Mengzhe; the irrigated setting is fitted to this trial")))
+      china, "medium", "One variety at Mengzhe; the irrigated setting is fitted to this trial"))),
+
+  # Costs, used to compare breeding strategies.
+  p("breeding_budget", c(26781, 31318, 39222), "US$", "published", costs, "medium",
+    "Average cost of a rice breeding pipeline in India, Nepal, Tanzania and Ghana, without overheads"),
+  p("cost_genotype", c(10, 10.5, 11), "US$ per plant", "published", eib, "medium",
+    "Published as 10 to 11 for about 1000 markers"),
+  p("cost_line", c(0.225, 0.251, NA), "US$ per line", "published", costs, "medium",
+    "Selfing one line until it is fixed, by single seed descent"),
+  p("cost_plot", c(5, 10, 20), "US$ per plot and harvest", "assumed", "none", "assumed",
+    "No published value found for rice"),
+  p("cost_cross", c(NA, 25, NA), "US$ per cross", "assumed", "none", "assumed",
+    "Small beside the other costs"),
+  p("markers_per_chromosome", 100, "count", "published", irri, "high",
+    "1200 markers in total, like the 1k-RiCA rice panel")
 )
 
 write.csv(out, "parameters.csv", row.names = FALSE, na = "")
