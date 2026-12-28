@@ -39,3 +39,90 @@ references:
     volume: 65
     issue: 1
     doi: 10.1002/csc2.21312
+  - type: data
+    title: "Performance of Perennial Rice in Lao PDR - Expl Agric"
+    authors:
+      - given-names: "Len"
+        family-names: "Wade"
+    publisher:
+      name: "Mendeley Data"
+    year: 2019
+    version: "1"
+    license: CC-BY-4.0
+    doi: 10.17632/7dr2kxzdyb.1
+  - type: data
+    title: "Data for Genotype by environment interactions for perennial rice derivatives (Oryza sativa L./Oryza longistaminata) in southern China and Laos"
+    authors:
+      - given-names: "Len"
+        family-names: "Wade"
+    publisher:
+      name: "Mendeley Data"
+    year: 2019
+    version: "1"
+    license: CC-BY-4.0
+    doi: 10.17632/n67tjb72yd.1
+  - type: data
+    title: "Data for: Genotype by environment interactions for performance of perennial rice genotypes (Oryza sativa L./Oryza longistaminata) relative to annual rice genotypes over regrowth cycles and locations in southern China"
+    authors:
+      - given-names: "Len"
+        family-names: "Wade"
+    publisher:
+      name: "Mendeley Data"
+    year: 2019
+    version: "1"
+    license: CC-BY-4.0
+    doi: 10.17632/fy9z5n4ycg.1
+  - type: article
+    title: "Sustained productivity and agronomic potential of perennial rice"
+    authors:
+      - given-names: "Shilai"
+        family-names: "Zhang"
+      - given-names: "Guangfu"
+        family-names: "Huang"
+      - given-names: "Yujiao"
+        family-names: "Zhang"
+      - given-names: "Xiutao"
+        family-names: "Lv"
+      - given-names: "Kejiang"
+        family-names: "Wan"
+      - given-names: "Jian"
+        family-names: "Liang"
+      - given-names: "Yupeng"
+        family-names: "Feng"
+      - given-names: "Jinrong"
+        family-names: "Dao"
+      - given-names: "Shukang"
+        family-names: "Wu"
+      - given-names: "Lin"
+        family-names: "Zhang"
+      - given-names: "Xu"
+        family-names: "Yang"
+      - given-names: "Xiaoping"
+        family-names: "Lian"
+      - given-names: "Liyu"
+        family-names: "Huang"
+      - given-names: "Lin"
+        family-names: "Shao"
+      - given-names: "Jing"
+        family-names: "Zhang"
+      - given-names: "Shiwen"
+        family-names: "Qin"
+      - given-names: "Dayun"
+        family-names: "Tao"
+      - given-names: "Timothy E."
+        family-names: "Crews"
+      - given-names: "Erik J."
+        family-names: "Sacks"
+      - given-names: "Jun"
+        family-names: "Lyu"
+      - given-names: "Len J."
+        family-names: "Wade"
+      - given-names: "Fengyi"
+        family-names: "Hu"
+    journal: "Nature Sustainability"
+    year: 2023
+    volume: 6
+    start: 28
+    end: 38
+    license: CC-BY-4.0
+    doi: 10.1038/s41893-022-00997-3
