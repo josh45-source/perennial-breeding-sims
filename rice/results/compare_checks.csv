@@ -1,0 +1,73 @@
+"site","check","correlation","comparison","difference","low","high","share_better"
+"laos","Choose by total yield",-0.4,"B minus A",-0.571,-0.69,-0.452,0.12
+"laos","Choose by total yield",-0.4,"C minus A",-0.01,-0.15,0.131,0.53
+"laos","Choose by total yield",-0.4,"C minus B",0.561,0.448,0.674,0.85
+"laos","Choose by total yield",0.3,"B minus A",-1.334,-1.547,-1.121,0.12
+"laos","Choose by total yield",0.3,"C minus A",0.451,0.212,0.69,0.68
+"laos","Choose by total yield",0.3,"C minus B",1.785,1.563,2.008,0.94
+"laos","Choose by total yield",0.7,"B minus A",-1.73,-1.991,-1.469,0.07
+"laos","Choose by total yield",0.7,"C minus A",0.855,0.583,1.128,0.69
+"laos","Choose by total yield",0.7,"C minus B",2.586,2.317,2.854,0.96
+"laos","Cheap plots (US$ 5)",-0.4,"B minus A",-1.178,-1.311,-1.044,0.05
+"laos","Cheap plots (US$ 5)",-0.4,"C minus A",0.81,0.68,0.94,0.9
+"laos","Cheap plots (US$ 5)",-0.4,"C minus B",1.988,1.874,2.102,1
+"laos","Cheap plots (US$ 5)",0.3,"B minus A",-2.012,-2.256,-1.768,0.06
+"laos","Cheap plots (US$ 5)",0.3,"C minus A",1.228,1.009,1.446,0.84
+"laos","Cheap plots (US$ 5)",0.3,"C minus B",3.24,3.022,3.457,1
+"laos","Cheap plots (US$ 5)",0.7,"B minus A",-2.126,-2.379,-1.873,0.07
+"laos","Cheap plots (US$ 5)",0.7,"C minus A",1.512,1.282,1.742,0.9
+"laos","Cheap plots (US$ 5)",0.7,"C minus B",3.638,3.366,3.91,1
+"laos","Costly plots (US$ 20)",-0.4,"B minus A",-0.682,-0.789,-0.575,0.12
+"laos","Costly plots (US$ 20)",-0.4,"C minus A",0.765,0.632,0.898,0.88
+"laos","Costly plots (US$ 20)",-0.4,"C minus B",1.447,1.312,1.582,0.98
+"laos","Costly plots (US$ 20)",0.3,"B minus A",-1.347,-1.55,-1.144,0.1
+"laos","Costly plots (US$ 20)",0.3,"C minus A",1.33,1.116,1.545,0.93
+"laos","Costly plots (US$ 20)",0.3,"C minus B",2.678,2.472,2.883,1
+"laos","Costly plots (US$ 20)",0.7,"B minus A",-1.628,-1.888,-1.367,0.11
+"laos","Costly plots (US$ 20)",0.7,"C minus A",1.441,1.173,1.709,0.87
+"laos","Costly plots (US$ 20)",0.7,"C minus B",3.068,2.783,3.354,0.97
+"laos","A: 30% of plots in first trial",-0.4,"B minus A",-0.752,-0.894,-0.61,0.14
+"laos","A: 30% of plots in first trial",-0.4,"C minus A",1.059,0.925,1.193,0.94
+"laos","A: 30% of plots in first trial",-0.4,"C minus B",1.811,1.685,1.936,1
+"laos","A: 30% of plots in first trial",0.3,"B minus A",-1.313,-1.527,-1.099,0.12
+"laos","A: 30% of plots in first trial",0.3,"C minus A",1.691,1.482,1.9,0.93
+"laos","A: 30% of plots in first trial",0.3,"C minus B",3.004,2.798,3.209,1
+"laos","A: 30% of plots in first trial",0.7,"B minus A",-1.467,-1.689,-1.245,0.12
+"laos","A: 30% of plots in first trial",0.7,"C minus A",2.098,1.861,2.335,0.97
+"laos","A: 30% of plots in first trial",0.7,"C minus B",3.565,3.328,3.802,0.99
+"laos","A: 70% of plots in first trial",-0.4,"B minus A",-0.855,-0.982,-0.728,0.08
+"laos","A: 70% of plots in first trial",-0.4,"C minus A",0.955,0.823,1.087,0.91
+"laos","A: 70% of plots in first trial",-0.4,"C minus B",1.811,1.685,1.936,1
+"laos","A: 70% of plots in first trial",0.3,"B minus A",-1.483,-1.706,-1.261,0.09
+"laos","A: 70% of plots in first trial",0.3,"C minus A",1.52,1.308,1.733,0.87
+"laos","A: 70% of plots in first trial",0.3,"C minus B",3.004,2.798,3.209,1
+"laos","A: 70% of plots in first trial",0.7,"B minus A",-1.628,-1.853,-1.402,0.08
+"laos","A: 70% of plots in first trial",0.7,"C minus A",1.937,1.707,2.168,0.95
+"laos","A: 70% of plots in first trial",0.7,"C minus B",3.565,3.328,3.802,0.99
+"laos","B: two backcrosses",-0.4,"B minus A",-1.119,-1.23,-1.008,0.01
+"laos","B: two backcrosses",-0.4,"C minus A",0.946,0.806,1.086,0.92
+"laos","B: two backcrosses",-0.4,"C minus B",2.065,1.947,2.182,1
+"laos","B: two backcrosses",0.3,"B minus A",-2.798,-2.969,-2.627,0
+"laos","B: two backcrosses",0.3,"C minus A",1.444,1.245,1.642,0.92
+"laos","B: two backcrosses",0.3,"C minus B",4.242,4.062,4.421,1
+"laos","B: two backcrosses",0.7,"B minus A",-3.603,-3.819,-3.387,0
+"laos","B: two backcrosses",0.7,"C minus A",1.72,1.475,1.964,0.89
+"laos","B: two backcrosses",0.7,"C minus B",5.323,5.109,5.537,1
+"laos","B and C: half the genotyped plants",-0.4,"B minus A",-0.98,-1.105,-0.854,0.04
+"laos","B and C: half the genotyped plants",-0.4,"C minus A",0.8,0.669,0.931,0.91
+"laos","B and C: half the genotyped plants",-0.4,"C minus B",1.78,1.646,1.913,1
+"laos","B and C: half the genotyped plants",0.3,"B minus A",-1.907,-2.128,-1.687,0.06
+"laos","B and C: half the genotyped plants",0.3,"C minus A",1.23,1.039,1.42,0.89
+"laos","B and C: half the genotyped plants",0.3,"C minus B",3.137,2.937,3.337,0.99
+"laos","B and C: half the genotyped plants",0.7,"B minus A",-2.329,-2.578,-2.08,0.02
+"laos","B and C: half the genotyped plants",0.7,"C minus A",1.317,1.093,1.541,0.89
+"laos","B and C: half the genotyped plants",0.7,"C minus B",3.646,3.395,3.897,0.99
+"laos","B and C: 100 lines in final trial",-0.4,"B minus A",-0.868,-0.997,-0.739,0.08
+"laos","B and C: 100 lines in final trial",-0.4,"C minus A",0.876,0.738,1.014,0.86
+"laos","B and C: 100 lines in final trial",-0.4,"C minus B",1.744,1.626,1.863,0.99
+"laos","B and C: 100 lines in final trial",0.3,"B minus A",-1.774,-1.979,-1.569,0.04
+"laos","B and C: 100 lines in final trial",0.3,"C minus A",1.249,1.054,1.445,0.9
+"laos","B and C: 100 lines in final trial",0.3,"C minus B",3.023,2.833,3.213,1
+"laos","B and C: 100 lines in final trial",0.7,"B minus A",-1.865,-2.111,-1.619,0.06
+"laos","B and C: 100 lines in final trial",0.7,"C minus A",1.604,1.385,1.823,0.92
+"laos","B and C: 100 lines in final trial",0.7,"C minus B",3.469,3.218,3.72,0.99

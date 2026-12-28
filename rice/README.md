@@ -4,8 +4,11 @@ A first simulation of perennial rice. It creates virtual annual and perennial
 parents, crosses them, and follows yield, regrowth and plant survival over five
 harvests from one planting.
 
+It also [compares three breeding strategies](#comparing-breeding-strategies) on the
+same budget.
+
 **It has been checked against only one variety, PR23**, so don't use it to choose a
-breeding strategy yet. With the irrigated setting, the model follows PR23's yield
+breeding strategy for a real programme yet. With the irrigated setting, the model follows PR23's yield
 well at the site used to fit it and less well at two others. With the default Laos
 setting, regrown crops keep about half as much yield as PR23 did in China. See
 [Check against PR23](#check-against-pr23).
@@ -20,6 +23,9 @@ setting, regrown crops keep about half as much yield as PR23 did in China. See
 | [`02_founders.R`](02_founders.R) | Creates the parents and the lines from crossing them |
 | [`03_example.R`](03_example.R) | Runs the example and writes `results/` |
 | [`05_validate.R`](05_validate.R) | Compares the regrowth model with published PR23 yields |
+| [`06_compare.R`](06_compare.R) | Compares three breeding strategies on the same budget |
+| `strategy_a_field.R`, `strategy_b_backcross.R`, `strategy_c_genomic.R` | One script for each strategy |
+| [`breeding_steps.R`](breeding_steps.R) | Crossing, trials, genotyping and their costs, shared by the strategies |
 | [`data/`](data/) | The Laos trial data and PR23 yields, with credit and known problems |
 
 The regrowth, survival and trait functions are in [`shared/`](../shared/), so
@@ -131,6 +137,78 @@ Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
 [`validation.csv`](results/validation.csv) and
 [`validation_errors.csv`](results/validation_errors.csv).
 
+## Comparing breeding strategies
+
+![Total yield of the best lines from each strategy, by growing site and correlation](results/compare.png)
+
+True yield in t/ha added up over five years from one planting, for the best five lines
+of each strategy. Averages of 100 repeats with 95% confidence intervals. The dashed line
+is annual rice planted once. **The vertical scales differ.**
+
+- **A: field selection.** Two rounds of repeated harvests in the field, no markers.
+- **B: backcross with markers.** The best lines are crossed back to annual rice, and
+  markers are used to keep regrowth.
+- **C: genomic selection.** Markers are used to choose for yield and regrowth together.
+
+Each strategy may spend US$ 31,318, the average cost of a rice breeding pipeline in four
+countries, and takes 12 years (9 on irrigated land, where trials are faster).
+
+### Which differences hold
+
+| | Laos | Irrigated | Poor regrowth every year |
+|---|---|---|---|
+| C minus A, correlation -0.4 | +0.9 | +2.4 | no clear difference |
+| C minus A, correlation 0.3 | +1.4 | +4.2 | +0.7 |
+| C minus A, correlation 0.7 | +1.7 | +4.4 | +1.0 |
+| B minus A, correlation -0.4 | -0.9 | -3.1 | -0.3 |
+| B minus A, correlation 0.3 | -1.6 | -4.7 | -0.3 |
+| B minus A, correlation 0.7 | -1.8 | -5.7 | -0.4 |
+
+- **Holds everywhere tested: the backcross comes last.** Its lines give about the same
+  first crop as those of A and C, but fewer plants survive: 39% after five harvests in Laos,
+  against 70% for A and 86% for C (correlation 0.3).
+- **Holds in most cases: genomic selection comes first.** There is no clear difference
+  from field selection when yield and regrowth work against each other (-0.4) and either
+  regrowth is poor every year or lines are chosen by total yield (see below).
+- **Does not hold: beating annual rice.** With poor regrowth every year and a correlation
+  of -0.4, all three give less in five years than annual rice planted once.
+- **Annual rice replanted every year is not shown.** It would give 14.6 t/ha in five years
+  in Laos, more than any strategy there (9.2 at most). The model leaves out the cost of replanting.
+
+Both marker strategies use up more diversity: at 0.3 in Laos, the lines in the final trial
+keep 72% (C) and 71% (B) of the gene diversity of the first lines, against 87% for A.
+
+### Checks
+
+Each check changes one assumption in Laos ([`compare_checks.csv`](results/compare_checks.csv)).
+The backcross came last in all of them.
+
+- **How lines are chosen matters most.** By default, first-crop yield and regrowth count
+  equally before the final trial. If lines are chosen by total yield in the first trial
+  instead, C's lead over A shrinks to 0.0, 0.5 and 0.9 t/ha at -0.4, 0.3 and 0.7.
+- **Little changes** with plots at half or double the price (with fewer genotyped plants
+  and a smaller final trial at double), another split of A's plots, fewer
+  genotyped plants, or a larger final trial. C stays ahead of A by 0.8 to 2.1 t/ha.
+- **A second backcross makes B worse.**
+
+### Limits
+
+- **Regrowth is controlled by thousands of small genes in this model.** If a few large
+  genes matter most, markers could keep them through a backcross more easily, and B
+  could do much better. This has not been tested.
+- **Regrowth is easy to measure here.** Trials have 300 plants of each line and
+  plant survival has no differences between sites or years, which helps all strategies.
+- **The cost of a plot and all population sizes are assumed.** The budget and the
+  cost of genotyping and selfing are published.
+- **The strategies are simple versions.** None has been tuned to do its best.
+
+### Run it
+
+`Rscript 06_compare.R` takes about 15 minutes on 3 cores. For a quick try with 4
+repeats, run `Rscript 06_compare.R 4`, which overwrites the results. Budget, costs and
+sizes are at the end of [`settings.R`](settings.R). After changing any value, run it again
+to update the tables and the figure.
+
 ## Main assumptions
 
 - **The correlation between yield and regrowth is not known.** Test the whole
@@ -140,9 +218,9 @@ Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
   in its second year at an irrigated site in China, and the check above shows the
   model loses too much yield.
 - **A poor season can be much worse.** At Phonengam, the other Laos site with regrown
-  crops in 2012, they gave only about 7% of the first crop. The model does not
-  include such seasons. The value is in `parameters.csv` as
-  `regrowth_kept_mean_poor_season`, and is not averaged with the 37%
+  crops in 2012, they gave only about 7% of the first crop. Set
+  `growing_site` to `"poor"` to use this in every year, as a worst case. The value is in
+  `parameters.csv` as `regrowth_kept_mean_poor_season`, and is not averaged with the 37%
   because the average would describe neither site.
 - **The parents are partly guessed.** Annual yield comes from one variety, RD23.
   The yield and survival of the perennial parents are assumed.

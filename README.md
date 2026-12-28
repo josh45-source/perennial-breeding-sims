@@ -17,7 +17,9 @@ This is early work. The repository holds the
 trials, and a [first rice simulation](rice/) that follows virtual parents and
 their offspring over five harvests. A [first check against the perennial variety
 PR23](rice/README.md#check-against-pr23) shows that the irrigated setting follows
-most of its yield decline, but the test covers one variety in one experiment. No breeding strategies have been compared.
+most of its yield decline, but the test covers one variety in one experiment. A
+[first comparison of three breeding strategies](rice/README.md#comparing-breeding-strategies)
+depends on several assumed values, so it is not advice for real programmes.
 
 ## Structure
 

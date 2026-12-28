@@ -3,6 +3,7 @@
 
 source("shared/perennial.R")
 source("shared/traits.R")
+source("shared/genomic.R")
 near <- function(x, y, tolerance = 1e-8) all(abs(x - y) < tolerance)
 
 base <- list(years = 5, harvests_per_year = 1, reps = 3, plants_per_rep = 100,
@@ -74,5 +75,21 @@ for (r in c(-0.4, 0, 0.7)) {
   g <- reference %*% made$effects
   stopifnot(near(diag(var(g)), c(0.16, 0.33)), near(cor(g)[1, 2], r))
 }
+
+# Marker effects predict lines that were not used to estimate them, and predict
+# nothing when the records are only noise.
+set.seed(1)
+markers <- matrix(rbinom(600 * 200, 2, 0.5), 600)
+value   <- (markers %*% rnorm(200))[, 1]
+record  <- value + rnorm(600, 0, sd(value) / 2)
+old     <- 1:400
+fit     <- fit_markers(markers[old, ], record[old])
+guess   <- predict_markers(fit, markers[-old, ])
+stopifnot(cor(guess, value[-old]) > 0.8, near(mean(guess), mean(value[-old]), sd(value) / 4))
+noise   <- fit_markers(markers[old, ], rnorm(400))
+stopifnot(sd(predict_markers(noise, markers[-old, ])) < 0.5)
+
+# Gene diversity: 0.5 when both copies are equally common, 0 when all are the same.
+stopifnot(near(gene_diversity(cbind(c(0, 2), c(1, 1))), 0.5), near(gene_diversity(cbind(c(2, 2))), 0))
 
 cat("All checks passed\n")
