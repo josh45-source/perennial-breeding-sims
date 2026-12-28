@@ -1,4 +1,4 @@
 "site","used_for_fitting","observed_mean","laos_mean","irrigated_mean","laos_error","irrigated_error","ageing_error"
-"Mengzhe",TRUE,0.692,0.416,0.695,0.309,0.135,0.053
-"Menglian",FALSE,0.872,0.396,0.678,0.486,0.217,0.152
-"Xinping",FALSE,0.804,0.403,0.682,0.445,0.229,0.195
+"Mengzhe",TRUE,0.692,0.416,0.693,0.309,0.056,0.053
+"Menglian",FALSE,0.872,0.396,0.73,0.486,0.157,0.152
+"Xinping",FALSE,0.804,0.403,0.708,0.445,0.191,0.195

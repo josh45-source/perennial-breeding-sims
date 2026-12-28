@@ -137,8 +137,10 @@ out <- rbind(
     "calculated", laos, "low", "Fraction kept = pnorm(intercept + slope * regrowth ability)"),
   p("regrowth_kept_slope", c(ci3[2, 1], coef(fit3)[2], ci3[2, 2]), "normal score", "calculated",
     laos, "low", "As above; fitted to 10 line averages at one site"),
-  # Fitted by 05_validate.R, which stops if this value is out of date.
-  p("regrowth_kept_intercept_irrigated", -0.52, "normal score", "calculated", china, "low",
+  # Both fitted by 05_validate.R, which stops if these values are out of date.
+  p("regrowth_vigour_loss_irrigated", 0.15, "normal score", "calculated", china, "low",
+    "Taken off the normal score at each regrowth after the first; fitted with the value below"),
+  p("regrowth_kept_intercept_irrigated", 0.11, "normal score", "calculated", china, "low",
     "Fitted to PR23 at Mengzhe with the Laos slope; irrigated, two harvests a year"),
 
   do.call(rbind, lapply(2:5, function(y)

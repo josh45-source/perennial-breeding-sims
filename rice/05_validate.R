@@ -28,28 +28,29 @@ measured_ability <- function(d) {
 
 # Yield of one line relative to its first harvest. A very large plot is used so
 # that chance has almost no effect.
-predict_line <- function(ability, n_harvests, kept_intercept, ageing = 0) {
+predict_line <- function(ability, n_harvests, site, ageing = 0) {
   s <- modifyList(settings, list(
     years = n_harvests, harvests_per_year = 1, reps = 1, plants_per_rep = 1e7,
-    kept_intercept = kept_intercept, ageing = ageing))
+    kept_intercept = site$kept_intercept, vigour_loss = site$vigour_loss, ageing = ageing))
   set.seed(s$seed)
   follow_harvests("PR23", 1, ability, s)
 }
-predict_site <- function(d, kept_intercept)
-  predict_line(measured_ability(d), nrow(d), kept_intercept)
+predict_site <- function(d, site) predict_line(measured_ability(d), nrow(d), site)
 
 error <- function(predicted, observed) sqrt(mean((predicted - observed)[-1]^2))
 
-# Fit one setting at Mengzhe only, then test it at the other two sites.
-fit <- optimize(function(k) error(predict_site(trials$Mengzhe, k)$yield, trials$Mengzhe$observed),
-                c(-2, 2))
-fitted_intercept <- round(fit$minimum, 2)
-if (!isTRUE(all.equal(fitted_intercept, growing_sites$irrigated$kept_intercept)))
-  stop("Set regrowth_kept_intercept_irrigated to ", fitted_intercept, " in 01_estimate.R")
+# Fit two settings at Mengzhe only, then test them at the other two sites.
+fit <- optim(c(0, 0.1), function(p)
+  error(predict_site(trials$Mengzhe, list(kept_intercept = p[1], vigour_loss = p[2]))$yield,
+        trials$Mengzhe$observed))$par
+fitted <- list(kept_intercept = round(fit[1], 2), vigour_loss = round(fit[2], 2))
+if (!isTRUE(all.equal(fitted, growing_sites$irrigated[names(fitted)])))
+  stop("In 01_estimate.R, set regrowth_kept_intercept_irrigated to ", fitted$kept_intercept,
+       " and regrowth_vigour_loss_irrigated to ", fitted$vigour_loss)
 
 out <- do.call(rbind, lapply(trials, function(d) {
-  laos      <- predict_site(d, growing_sites$laos$kept_intercept)
-  irrigated <- predict_site(d, fitted_intercept)
+  laos      <- predict_site(d, growing_sites$laos)
+  irrigated <- predict_site(d, fitted)
   data.frame(site = d$site, harvest = d$harvest, season = d$season,
              observed = d$observed, laos = laos$yield, irrigated = irrigated$yield,
              plants_observed = d$plants_regrown / 100, plants_model = laos$stand)
@@ -63,20 +64,23 @@ errors <- do.call(rbind, lapply(split(out, factor(out$site, names(trials))), fun
              laos_error      = error(d$laos, d$observed),
              irrigated_error = error(d$irrigated, d$observed))))
 
-# Would ageing explain the late decline? Fitted at Mengzhe to yield and plants.
+# Would ageing, which also kills plants, do as well as loss of vigour? Fitted at
+# Mengzhe to yield and plants.
 d <- trials$Mengzhe
-aged <- optim(c(2, fitted_intercept, 0.05), function(p) {
-  m <- predict_line(p[1], nrow(d), p[2], p[3])
+aged <- optim(c(2, -0.4, 0.05), function(p) {
+  m <- predict_line(p[1], nrow(d), list(kept_intercept = p[2], vigour_loss = 0), p[3])
   sum((m$yield - d$observed)^2) + sum((m$stand - d$plants_regrown / 100)^2)
 })$par
 errors$ageing_error <- sapply(trials, function(d)
-  error(predict_line(aged[1], nrow(d), aged[2], aged[3])$yield, d$observed))
+  error(predict_line(aged[1], nrow(d), list(kept_intercept = aged[2], vigour_loss = 0),
+                     aged[3])$yield, d$observed))
 
 round_all <- function(x) { n <- sapply(x, is.numeric); x[n] <- lapply(x[n], round, 3); x }
 dir.create("results", showWarnings = FALSE)
 write.csv(round_all(out), "results/validation.csv", row.names = FALSE)
 write.csv(round_all(errors), "results/validation_errors.csv", row.names = FALSE)
-cat("kept_intercept, Laos:", growing_sites$laos$kept_intercept, " irrigated, fitted at Mengzhe:", fitted_intercept, "\n")
+cat("kept_intercept, Laos:", growing_sites$laos$kept_intercept, " irrigated, fitted at Mengzhe:", fitted$kept_intercept,
+    " vigour_loss:", fitted$vigour_loss, "\n")
 cat("With ageing: ability", round(aged[1], 2), " kept_intercept", round(aged[2], 2),
     " ageing", round(aged[3], 2), "\n")
 print(round_all(errors), row.names = FALSE)
