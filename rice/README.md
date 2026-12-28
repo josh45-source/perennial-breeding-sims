@@ -4,9 +4,10 @@ A first simulation of perennial rice. It creates virtual annual and perennial
 parents, crosses them, and follows yield, regrowth and plant survival over five
 harvests from one planting.
 
-**It has not been checked against field results yet**, so don't use it to choose
-a breeding strategy. The next step is to compare it with the perennial variety
-PR23.
+**It does not match field results yet**, so don't use it to choose a breeding
+strategy. With the default Laos setting, regrown crops keep about half as much
+yield as the perennial variety PR23 did in China. The irrigated setting is closer,
+but it misses the late decline. See [Check against PR23](#check-against-pr23).
 
 ## Files
 
@@ -17,7 +18,8 @@ PR23.
 | [`01_estimate.R`](01_estimate.R) | Calculates the starting values from the trial data |
 | [`02_founders.R`](02_founders.R) | Creates the parents and the lines from crossing them |
 | [`03_example.R`](03_example.R) | Runs the example and writes `results/` |
-| [`data/`](data/) | The Laos trial data, with credit and known problems |
+| [`05_validate.R`](05_validate.R) | Compares the regrowth model with published PR23 yields |
+| [`data/`](data/) | The Laos trial data and PR23 yields, with credit and known problems |
 
 The regrowth, survival and trait functions are in [`shared/`](../shared/), so
 other crops can use them.
@@ -31,7 +33,9 @@ this folder:
 Rscript 03_example.R
 ```
 
-It takes about half a minute. To recreate the starting values, run
+It takes about half a minute. To simulate irrigated land with two harvests a year,
+set `growing_site` to `"irrigated"` in `settings.R`. The example below uses the
+default, `"laos"`. To recreate the starting values, run
 `Rscript 01_estimate.R`, which needs only R.
 
 In `parameters.csv`, `basis` says whether a value was calculated from the data,
@@ -61,6 +65,20 @@ Averages of 10 runs, with a correlation of 0.3. "Best tenth" means the new lines
 with the highest total recorded yield over the five harvests. The numbers are in
 [`example_harvests.csv`](results/example_harvests.csv).
 
+The same five years with each growing site, for a correlation of 0.3:
+
+| | Laos, 5 harvests | Irrigated, 10 harvests |
+|---|---|---|
+| Perennial parents, second harvest | 0.25 t/ha | 0.38 t/ha |
+| Best tenth of new lines, second harvest | 0.40 t/ha | 0.94 t/ha |
+| Best tenth of new lines, total | 3.42 t/ha | 6.87 t/ha |
+| Best tenth of new lines, plants alive at the end | 36% | 21% |
+
+The irrigated numbers are in
+[`example_irrigated_harvests.csv`](results/example_irrigated_harvests.csv). Plants
+face the same risk at each harvest in both cases, so ten harvests leave fewer alive.
+The best tenth is chosen separately for each site.
+
 The correlation you set is not the one you see in the new lines
 ([`example_correlations.csv`](results/example_correlations.csv)):
 
@@ -74,14 +92,51 @@ Yield genes come mostly from the annual parent and regrowth genes from the
 perennial parent, so the two are inherited in opposition at first. Later rounds of
 crossing can break that part of the link.
 
+## Check against PR23
+
+![Yield of PR23 and of the model over ten harvests at three sites](results/validation.png)
+
+Yields are relative to annual rice replanted beside PR23 in the same season, with
+the first harvest set to 1. This removes differences between seasons. The field
+values are from Zhang et al. (2023). Averages over the regrown harvests:
+
+| Site | PR23 in the field | Laos setting | Irrigated setting |
+|---|---|---|---|
+| Mengzhe (used to fit) | 0.69 | 0.42 | 0.70 |
+| Menglian (test) | 0.87 | 0.40 | 0.68 |
+| Xinping (test) | 0.80 | 0.40 | 0.68 |
+
+- **With the Laos setting, regrown crops lose too much yield.** The irrigated setting
+  raises `kept_intercept` from -1.25 to -0.52. That closes the gap at Mengzhe and more
+  than half of it at the other two sites.
+- **The model misses the late decline.** At Mengzhe, PR23 fell to 0.38 by the tenth
+  harvest, while the irrigated setting stays at 0.66. Setting `ageing` to 0.12, with two
+  other values refitted, follows that drop, but it then loses plants faster than
+  PR23 did. The other sites declined at different times, so
+  `ageing` is still 0.
+
+Limits of this check:
+
+- PR23's plant survival is taken from the trials, not predicted, so only yield is
+  tested. Yields in t/ha and the genetic part of the model are not tested.
+- Menglian and Xinping are other sites in the same experiment with the same
+  variety. They are a partial test, not an independent one. The irrigated
+  setting is fitted to PR23, so these results can't confirm it.
+- PR23 is one selected variety. The irrigated setting still uses first-crop yields and
+  plant survival from Laos.
+
+Run `Rscript 05_validate.R` to repeat it. It needs only R. The numbers are in
+[`validation.csv`](results/validation.csv) and
+[`validation_errors.csv`](results/validation_errors.csv).
+
 ## Main assumptions
 
 - **The correlation between yield and regrowth is not known.** Test the whole
   range from -0.4 to 0.7.
-- **Regrown crops keep little yield.** The relationship comes from 10 lines at one
+- **Regrown crops keep little yield in the Laos setting.** The relationship comes from 10 lines at one
   site in Laos, where regrown crops averaged 37% of the first crop. PR23 kept 86%
-  in its second year at an irrigated site in China. The model will probably
-  predict too steep a decline for PR23.
+  in its second year at an irrigated site in China, and the check above shows the
+  model loses too much yield.
 - **The parents are partly guessed.** Annual yield comes from one variety, RD23.
   The yield and survival of the perennial parents are assumed.
 - **Not modelled:** sterility of the F1 plants, differences between sites, pests

@@ -2,7 +2,8 @@
 # new lines through repeated harvests from one planting.
 #
 # Run from the rice/ folder:  Rscript 03_example.R
-# Writes results/example_harvests.csv, example_correlations.csv and example.png
+# Writes results/example_harvests.csv, example_correlations.csv and example.png.
+# For another growing_site in settings.R, its name is added to the file names.
 # Needs AlphaSimR. No breeding strategy is compared here.
 
 suppressPackageStartupMessages(library(AlphaSimR))
@@ -60,9 +61,10 @@ harvests <- harvests[order(harvests$correlation, match(harvests$group, groups), 
 links    <- summarise(cbind(cor_in_new_lines, lines_half_alive, best_total_yield) ~ correlation,
                       do.call(rbind, lapply(results, `[[`, "links")))
 
+prefix <- paste0("results/example", if (growing_site != "laos") paste0("_", growing_site))
 dir.create("results", showWarnings = FALSE)
-write.csv(harvests, "results/example_harvests.csv", row.names = FALSE)
-write.csv(links, "results/example_correlations.csv", row.names = FALSE)
+write.csv(harvests, paste0(prefix, "_harvests.csv"), row.names = FALSE)
+write.csv(links, paste0(prefix, "_correlations.csv"), row.names = FALSE)
 print(links, row.names = FALSE)
 
 # --- Figure, for the correlation in settings.R -------------------------------
@@ -81,7 +83,7 @@ if (nrow(shown) > 0) {
       lines(d$harvest, d[[column]], type = "o", col = colours[k], pch = symbols[k], lwd = 2, cex = 1.3)
     }
   }
-  png("results/example.png", width = 2000, height = 1050, res = 200)
+  png(paste0(prefix, ".png"), width = 2000, height = 1050, res = 200)
   layout(rbind(1:2, 3), heights = c(6, 1))
   par(mar = c(4, 3.5, 3, 1), family = "sans")
   panel("yield_mean", "Grain yield, t/ha", 3)

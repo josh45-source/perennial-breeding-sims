@@ -1,0 +1,4 @@
+"correlation","cor_in_new_lines_mean","cor_in_new_lines_sd","lines_half_alive_mean","lines_half_alive_sd","best_total_yield_mean","best_total_yield_sd"
+-0.4,-0.525,0.066,0.006,0.005,5.22,0.515
+0.3,-0.008,0.091,0.008,0.005,6.874,0.582
+0.7,0.277,0.083,0.009,0.004,7.657,1.041

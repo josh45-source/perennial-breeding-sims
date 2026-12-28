@@ -11,6 +11,23 @@ from_table <- function(name) {
   value
 }
 
+# Where the crop grows. This sets the yield kept by regrown crops and the number
+# of harvests a year:
+#   "laos"       dry Laos site, one harvest a year
+#   "irrigated"  irrigated land as in Yunnan, China, two harvests a year. The yield
+#                kept is fitted to PR23 at one site (see 05_validate.R), so PR23
+#                can no longer confirm it.
+# First-crop yields and plant survival come from Laos in both cases.
+growing_site <- "laos"
+
+sites <- list(
+  laos      = list(harvests_per_year = 1,
+                   kept_intercept = from_table("regrowth_kept_intercept")),
+  irrigated = list(harvests_per_year = 2,
+                   kept_intercept = from_table("regrowth_kept_intercept_irrigated"))
+)
+if (!growing_site %in% names(sites)) stop("growing_site must be one of: ", toString(names(sites)))
+
 settings <- list(
   seed = 2026,
 
@@ -21,7 +38,7 @@ settings <- list(
 
   # --- Harvests ---
   years             = 5,
-  harvests_per_year = 1,      # Laos had one a year; irrigated sites in China had two
+  harvests_per_year = sites[[growing_site]]$harvests_per_year,
 
   # --- Parents and crosses ---
   n_annual          = 20,     # assumed; annual parents are fully inbred
@@ -42,8 +59,8 @@ settings <- list(
 
   # --- Regrowth ---
   # Fraction of first-crop yield kept = pnorm(intercept + slope * ability).
-  # From one dry Laos site; PR23 in China kept much more. Low confidence.
-  kept_intercept = from_table("regrowth_kept_intercept"),
+  # The slope comes from one dry Laos site and is used for both. Low confidence.
+  kept_intercept = sites[[growing_site]]$kept_intercept,
   kept_slope     = from_table("regrowth_kept_slope"),
   ageing         = 0,         # assumed; ability lost at each regrowth after the first
   # Surviving plants fill the gaps until this share of the plants is left. Based

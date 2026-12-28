@@ -15,8 +15,10 @@ first, and other crops, such as Kernza, may follow.
 This is early work. The repository holds the
 [starting values for rice](rice/parameters.csv), estimated from published field
 trials, and a [first rice simulation](rice/) that follows virtual parents and
-their offspring over five harvests. The simulation has not been checked against
-field results yet, and no breeding strategies have been compared.
+their offspring over five harvests. A [first check against the perennial variety
+PR23](rice/README.md#check-against-pr23) shows that regrown crops lose too much
+yield with the Laos setting. An irrigated setting is closer, but misses the late
+decline. No breeding strategies have been compared.
 
 ## Structure
 

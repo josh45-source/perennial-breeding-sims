@@ -47,3 +47,36 @@ was removed. No value was changed.
    regrowth, so RD23 is left out of the estimates.
 4. **Regrowth yields at Na Pok 2012 are incomplete.** Lines 7 and 11 have none,
    and lines 8 and 9 each lack one plot.
+
+## `pr23_yunnan.csv`
+
+Yields of the perennial variety PR23 from one planting, and of annual rice
+replanted every season beside it, at three irrigated sites in Yunnan, China, from
+2016 to 2020.
+
+**Credit:** Zhang, S., et al. (2023). Sustained productivity and agronomic
+potential of perennial rice. *Nature Sustainability* 6, 28-38.
+https://doi.org/10.1038/s41893-022-00997-3. Licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+| Column | Meaning |
+|---|---|
+| `site` | Mengzhe, Menglian or Xinping |
+| `harvest` | Harvest number, counted from planting |
+| `season` | F or S = first or second season, then the year of the trial |
+| `pr23_yield`, `annual_yield` | Grain yield, t/ha |
+| `plants_regrown` | Regrowth rate, % |
+| `pr23_yield_source` | `text` = given in the paper; `figure` = read from a chart |
+
+**How the values were obtained:** the PR23 yields at Mengzhe are given in the text.
+All other values were read by eye from Extended Data Fig. 4, so expect errors of
+about 0.1 t/ha and 1 percentage point. Averages of the values read match those the
+paper gives, to within 0.1 t/ha.
+
+**Cautions**
+
+1. The regrowth rate is treated as the share of the original plants still alive. It
+   falls steadily from 100% to 71%, and the paper calls the loss of plants minor.
+2. The figure starts Xinping in the second season of 2016. The paper says pests badly
+   damaged the first regrown crop there in spring 2017, but the figure shows no low
+   yield for it. Treat Xinping with care.
