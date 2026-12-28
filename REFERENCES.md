@@ -43,8 +43,8 @@ These files have their own licences. The MIT licence of this repository covers o
   Describes the 2012-2013 trials.
 - Zhang, S. L., et al. (2019). Genotype by environment interactions for performance of
   perennial rice genotypes (*Oryza sativa* L./*Oryza longistaminata*) relative to annual rice
-  genotypes over regrowth cycles and locations in southern China. *Field Crops Research*, 241,
-  107556. <https://doi.org/10.1016/j.fcr.2019.107556>
+  genotypes over regrowth cycles and locations in southern China. *Field Crops
+  Research*, 241, 107556. <https://doi.org/10.1016/j.fcr.2019.107556>
 
   Describes the 2014-2017 trials.
 - Zhang, S., Huang, G., Zhang, Y., et al. (2023). Sustained productivity and agronomic

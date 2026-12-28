@@ -35,8 +35,7 @@ perennial variety.
 
 True yield in t/ha added up over five years from one planting, for the best five lines
 of each strategy. Averages of 100 repeats with 95% confidence intervals. The vertical
-scales differ between sites. The [rice page](rice/README.md) has the methods, all results
-and the limits.
+scales differ between sites. See [all results and their limits](rice/README.md).
 
 ## Done and next
 
@@ -69,7 +68,7 @@ and the limits.
 ## Use of AI
 
 This project is developed with AI assistance. Claude, an AI model made by
-Anthropic, helps to draft code and documentation, including this README.
+Anthropic, helps to draft code and documentation, including this text.
 Joshua directs the project and decides what is included or not.
 
 ## Credits
@@ -87,9 +86,6 @@ Please cite their work if you use this repository:
   breeding simulations with AlphaSimR. *Crop Science*, 65(1), e21312.
   <https://doi.org/10.1002/csc2.21312>
 
-[`REFERENCES.md`](REFERENCES.md) lists every paper and dataset used, with links and data
-licences.
-
 **Thanks** to Professor Len Wade of The University of Queensland, who published the Laos
 and Yunnan trial data openly, confirmed an error in one file and provided the corrected
 line averages.
@@ -99,7 +95,9 @@ these works or the people thanked here.
 
 ## Citing this repository
 
-See [`CITATION.cff`](CITATION.cff), or use **Cite this repository** on GitHub.
+See [`CITATION.cff`](CITATION.cff), or use **Cite this repository** on GitHub. The
+[reference list](REFERENCES.md) gives every paper and dataset used, with links and data
+licences.
 
 ## License
 

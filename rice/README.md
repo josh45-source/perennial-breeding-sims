@@ -34,14 +34,14 @@ other crops can use them.
 ## Run it
 
 You need R and [AlphaSimR](https://cran.r-project.org/package=AlphaSimR). From
-this folder:
+the `rice` folder:
 
 ```
 Rscript 03_example.R
 ```
 
 It takes about half a minute. To simulate irrigated land with two harvests a year,
-set `growing_site` to `"irrigated"` in `settings.R`. The example below uses the
+set `growing_site` to `"irrigated"` in `settings.R`. The example result uses the
 default, `"laos"`. To recreate the starting values, run
 `Rscript 01_estimate.R`, which needs only R.
 
@@ -255,7 +255,7 @@ the figures.
   other five.
 - **Regrown crops keep little yield in the Laos setting.** The relationship comes from 10 lines at one
   site in Laos, where regrown crops averaged 37% of the first crop. PR23 kept 86%
-  in its second year at an irrigated site in China, and the check above shows the
+  in its second year at an irrigated site in China, and the check against PR23 shows the
   model loses too much yield.
 - **A poor season can be much worse.** At Phonengam, the other Laos site with regrown
   crops in 2012, they gave only about 7% of the first crop. Set
