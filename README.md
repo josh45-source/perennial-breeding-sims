@@ -19,7 +19,8 @@ their offspring over five harvests. A [first check against the perennial variety
 PR23](rice/README.md#check-against-pr23) shows that the irrigated setting follows
 most of its yield decline, but the test covers one variety in one experiment. A
 [first comparison of three breeding strategies](rice/README.md#comparing-breeding-strategies)
-depends on several assumed values, so it is not advice for real programmes.
+depends on several assumed values and is being updated with new starting values, so
+it is not advice for real programmes.
 
 ## Structure
 
@@ -60,4 +61,5 @@ See [`CITATION.cff`](CITATION.cff), or use **Cite this repository** on GitHub.
 
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT](LICENSE) licence. The trial data have their own licences and
+credits, given in [`rice/data/README.md`](rice/data/README.md).

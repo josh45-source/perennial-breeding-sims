@@ -1,121 +1,121 @@
 "harvest","group","correlation","yield_mean","yield_sd","stand_mean","stand_sd"
-1,"Annual parents",-0.4,2.924,0,1,0
-2,"Annual parents",-0.4,0.003,0.001,0.008,0.001
-3,"Annual parents",-0.4,0,0,0,0
-4,"Annual parents",-0.4,0,0,0,0
-5,"Annual parents",-0.4,0,0,0,0
-6,"Annual parents",-0.4,0,0,0,0
+1,"Annual parents",-0.4,7.787,0,1,0
+2,"Annual parents",-0.4,0.417,0.029,0.131,0.005
+3,"Annual parents",-0.4,0.062,0.015,0.021,0.004
+4,"Annual parents",-0.4,0.012,0.006,0.004,0.002
+5,"Annual parents",-0.4,0.003,0.003,0.001,0.001
+6,"Annual parents",-0.4,0.001,0.001,0,0
 7,"Annual parents",-0.4,0,0,0,0
 8,"Annual parents",-0.4,0,0,0,0
 9,"Annual parents",-0.4,0,0,0,0
 10,"Annual parents",-0.4,0,0,0,0
-1,"Perennial parents",-0.4,0.5,0,1,0
-2,"Perennial parents",-0.4,0.45,0.002,0.976,0.001
-3,"Perennial parents",-0.4,0.436,0.002,0.954,0.003
-4,"Perennial parents",-0.4,0.419,0.002,0.932,0.003
-5,"Perennial parents",-0.4,0.399,0.002,0.911,0.003
-6,"Perennial parents",-0.4,0.376,0.003,0.89,0.004
-7,"Perennial parents",-0.4,0.35,0.004,0.871,0.005
-8,"Perennial parents",-0.4,0.321,0.005,0.852,0.006
-9,"Perennial parents",-0.4,0.292,0.005,0.833,0.007
-10,"Perennial parents",-0.4,0.261,0.005,0.816,0.008
-1,"New lines",-0.4,1.714,0.037,1,0
-2,"New lines",-0.4,0.478,0.019,0.42,0.016
-3,"New lines",-0.4,0.249,0.016,0.229,0.015
-4,"New lines",-0.4,0.145,0.013,0.142,0.012
-5,"New lines",-0.4,0.091,0.011,0.097,0.011
-6,"New lines",-0.4,0.06,0.009,0.07,0.009
-7,"New lines",-0.4,0.041,0.008,0.052,0.008
-8,"New lines",-0.4,0.029,0.006,0.041,0.008
-9,"New lines",-0.4,0.02,0.005,0.033,0.007
-10,"New lines",-0.4,0.015,0.004,0.027,0.006
-1,"Best tenth of new lines",-0.4,1.636,0.078,1,0
-2,"Best tenth of new lines",-0.4,1.104,0.047,0.781,0.036
-3,"Best tenth of new lines",-0.4,0.849,0.075,0.619,0.052
-4,"Best tenth of new lines",-0.4,0.633,0.08,0.497,0.056
-5,"Best tenth of new lines",-0.4,0.472,0.077,0.404,0.057
-6,"Best tenth of new lines",-0.4,0.353,0.069,0.334,0.054
-7,"Best tenth of new lines",-0.4,0.264,0.059,0.278,0.05
-8,"Best tenth of new lines",-0.4,0.199,0.05,0.235,0.048
-9,"Best tenth of new lines",-0.4,0.149,0.043,0.201,0.045
-10,"Best tenth of new lines",-0.4,0.112,0.036,0.173,0.043
-1,"Annual parents",0.3,2.924,0,1,0
-2,"Annual parents",0.3,0.003,0.001,0.006,0.002
-3,"Annual parents",0.3,0,0,0,0
-4,"Annual parents",0.3,0,0,0,0
-5,"Annual parents",0.3,0,0,0,0
-6,"Annual parents",0.3,0,0,0,0
-7,"Annual parents",0.3,0,0,0,0
-8,"Annual parents",0.3,0,0,0,0
-9,"Annual parents",0.3,0,0,0,0
-10,"Annual parents",0.3,0,0,0,0
-1,"Perennial parents",0.3,0.5,0,1,0
-2,"Perennial parents",0.3,0.453,0.001,0.977,0.003
-3,"Perennial parents",0.3,0.44,0.001,0.955,0.005
-4,"Perennial parents",0.3,0.424,0.001,0.933,0.005
-5,"Perennial parents",0.3,0.404,0.001,0.913,0.007
-6,"Perennial parents",0.3,0.382,0.002,0.892,0.008
-7,"Perennial parents",0.3,0.358,0.002,0.872,0.009
-8,"Perennial parents",0.3,0.33,0.002,0.852,0.011
-9,"Perennial parents",0.3,0.302,0.002,0.834,0.012
-10,"Perennial parents",0.3,0.272,0.002,0.816,0.012
-1,"New lines",0.3,1.714,0.037,1,0
-2,"New lines",0.3,0.53,0.03,0.419,0.016
-3,"New lines",0.3,0.291,0.024,0.229,0.014
-4,"New lines",0.3,0.176,0.019,0.143,0.013
-5,"New lines",0.3,0.114,0.014,0.097,0.011
-6,"New lines",0.3,0.077,0.011,0.07,0.009
-7,"New lines",0.3,0.054,0.008,0.053,0.007
-8,"New lines",0.3,0.038,0.007,0.041,0.006
-9,"New lines",0.3,0.028,0.006,0.033,0.006
-10,"New lines",0.3,0.02,0.005,0.027,0.005
-1,"Best tenth of new lines",0.3,1.93,0.101,1,0
-2,"Best tenth of new lines",0.3,1.376,0.073,0.807,0.016
-3,"Best tenth of new lines",0.3,1.108,0.078,0.658,0.028
-4,"Best tenth of new lines",0.3,0.863,0.076,0.543,0.033
-5,"Best tenth of new lines",0.3,0.664,0.073,0.45,0.038
-6,"Best tenth of new lines",0.3,0.508,0.067,0.377,0.039
-7,"Best tenth of new lines",0.3,0.391,0.06,0.32,0.039
-8,"Best tenth of new lines",0.3,0.3,0.054,0.275,0.04
-9,"Best tenth of new lines",0.3,0.23,0.048,0.237,0.039
-10,"Best tenth of new lines",0.3,0.175,0.041,0.206,0.037
-1,"Annual parents",0.7,2.924,0,1,0
-2,"Annual parents",0.7,0.003,0.001,0.007,0.001
-3,"Annual parents",0.7,0,0,0,0
-4,"Annual parents",0.7,0,0,0,0
-5,"Annual parents",0.7,0,0,0,0
-6,"Annual parents",0.7,0,0,0,0
-7,"Annual parents",0.7,0,0,0,0
+1,"Perennial parents",-0.4,0.539,0.023,1,0
+2,"Perennial parents",-0.4,0.482,0.02,0.976,0.002
+3,"Perennial parents",-0.4,0.466,0.019,0.954,0.003
+4,"Perennial parents",-0.4,0.447,0.018,0.933,0.005
+5,"Perennial parents",-0.4,0.425,0.017,0.911,0.005
+6,"Perennial parents",-0.4,0.399,0.015,0.892,0.006
+7,"Perennial parents",-0.4,0.369,0.014,0.872,0.006
+8,"Perennial parents",-0.4,0.337,0.014,0.852,0.007
+9,"Perennial parents",-0.4,0.305,0.014,0.834,0.009
+10,"Perennial parents",-0.4,0.271,0.014,0.816,0.01
+1,"New lines",-0.4,4.15,0.108,1,0
+2,"New lines",-0.4,2.105,0.05,0.646,0.014
+3,"New lines",-0.4,1.437,0.048,0.459,0.016
+4,"New lines",-0.4,1.015,0.039,0.347,0.015
+5,"New lines",-0.4,0.737,0.035,0.273,0.015
+6,"New lines",-0.4,0.547,0.033,0.221,0.014
+7,"New lines",-0.4,0.412,0.031,0.184,0.014
+8,"New lines",-0.4,0.312,0.028,0.155,0.014
+9,"New lines",-0.4,0.238,0.025,0.134,0.013
+10,"New lines",-0.4,0.182,0.022,0.117,0.013
+1,"Best tenth of new lines",-0.4,4.414,0.213,1,0
+2,"Best tenth of new lines",-0.4,3.511,0.125,0.891,0.017
+3,"Best tenth of new lines",-0.4,3.191,0.102,0.797,0.03
+4,"Best tenth of new lines",-0.4,2.782,0.124,0.718,0.039
+5,"Best tenth of new lines",-0.4,2.365,0.166,0.649,0.049
+6,"Best tenth of new lines",-0.4,1.983,0.189,0.587,0.054
+7,"Best tenth of new lines",-0.4,1.646,0.195,0.534,0.057
+8,"Best tenth of new lines",-0.4,1.354,0.195,0.487,0.06
+9,"Best tenth of new lines",-0.4,1.103,0.189,0.446,0.063
+10,"Best tenth of new lines",-0.4,0.892,0.177,0.41,0.065
+1,"Annual parents",0.1,7.787,0,1,0
+2,"Annual parents",0.1,0.431,0.038,0.13,0.007
+3,"Annual parents",0.1,0.068,0.014,0.022,0.003
+4,"Annual parents",0.1,0.014,0.005,0.005,0.001
+5,"Annual parents",0.1,0.003,0.002,0.001,0.001
+6,"Annual parents",0.1,0.001,0.001,0,0
+7,"Annual parents",0.1,0,0,0,0
+8,"Annual parents",0.1,0,0,0,0
+9,"Annual parents",0.1,0,0,0,0
+10,"Annual parents",0.1,0,0,0,0
+1,"Perennial parents",0.1,0.539,0.023,1,0
+2,"Perennial parents",0.1,0.488,0.022,0.977,0.003
+3,"Perennial parents",0.1,0.474,0.021,0.953,0.004
+4,"Perennial parents",0.1,0.456,0.021,0.931,0.006
+5,"Perennial parents",0.1,0.436,0.02,0.909,0.007
+6,"Perennial parents",0.1,0.412,0.019,0.889,0.007
+7,"Perennial parents",0.1,0.385,0.019,0.87,0.007
+8,"Perennial parents",0.1,0.355,0.018,0.851,0.008
+9,"Perennial parents",0.1,0.324,0.017,0.832,0.008
+10,"Perennial parents",0.1,0.291,0.016,0.813,0.009
+1,"New lines",0.1,4.15,0.108,1,0
+2,"New lines",0.1,2.223,0.08,0.646,0.015
+3,"New lines",0.1,1.576,0.079,0.46,0.017
+4,"New lines",0.1,1.147,0.068,0.349,0.016
+5,"New lines",0.1,0.854,0.059,0.275,0.016
+6,"New lines",0.1,0.645,0.05,0.223,0.016
+7,"New lines",0.1,0.494,0.042,0.185,0.015
+8,"New lines",0.1,0.38,0.035,0.157,0.014
+9,"New lines",0.1,0.294,0.029,0.135,0.013
+10,"New lines",0.1,0.227,0.024,0.117,0.013
+1,"Best tenth of new lines",0.1,5.067,0.206,1,0
+2,"Best tenth of new lines",0.1,4.124,0.149,0.908,0.01
+3,"Best tenth of new lines",0.1,3.83,0.148,0.827,0.019
+4,"Best tenth of new lines",0.1,3.413,0.143,0.754,0.028
+5,"Best tenth of new lines",0.1,2.973,0.152,0.69,0.034
+6,"Best tenth of new lines",0.1,2.548,0.161,0.633,0.038
+7,"Best tenth of new lines",0.1,2.165,0.162,0.584,0.042
+8,"Best tenth of new lines",0.1,1.814,0.156,0.538,0.045
+9,"Best tenth of new lines",0.1,1.511,0.155,0.499,0.048
+10,"Best tenth of new lines",0.1,1.244,0.145,0.463,0.048
+1,"Annual parents",0.7,7.787,0,1,0
+2,"Annual parents",0.7,0.444,0.034,0.13,0.006
+3,"Annual parents",0.7,0.071,0.021,0.022,0.005
+4,"Annual parents",0.7,0.013,0.008,0.004,0.001
+5,"Annual parents",0.7,0.003,0.004,0.001,0.001
+6,"Annual parents",0.7,0.001,0.002,0,0
+7,"Annual parents",0.7,0,0.001,0,0
 8,"Annual parents",0.7,0,0,0,0
 9,"Annual parents",0.7,0,0,0,0
 10,"Annual parents",0.7,0,0,0,0
-1,"Perennial parents",0.7,0.5,0,1,0
-2,"Perennial parents",0.7,0.455,0.001,0.977,0.002
-3,"Perennial parents",0.7,0.442,0.001,0.955,0.003
-4,"Perennial parents",0.7,0.426,0.002,0.933,0.004
-5,"Perennial parents",0.7,0.407,0.002,0.912,0.004
-6,"Perennial parents",0.7,0.386,0.002,0.892,0.005
-7,"Perennial parents",0.7,0.362,0.003,0.872,0.006
-8,"Perennial parents",0.7,0.335,0.003,0.853,0.006
-9,"Perennial parents",0.7,0.307,0.003,0.834,0.007
-10,"Perennial parents",0.7,0.277,0.003,0.817,0.007
-1,"New lines",0.7,1.714,0.037,1,0
-2,"New lines",0.7,0.555,0.036,0.417,0.016
-3,"New lines",0.7,0.31,0.032,0.226,0.015
-4,"New lines",0.7,0.19,0.026,0.141,0.014
-5,"New lines",0.7,0.125,0.021,0.096,0.012
-6,"New lines",0.7,0.086,0.017,0.07,0.01
-7,"New lines",0.7,0.06,0.013,0.053,0.009
-8,"New lines",0.7,0.043,0.01,0.041,0.008
-9,"New lines",0.7,0.031,0.008,0.033,0.007
-10,"New lines",0.7,0.023,0.006,0.027,0.006
-1,"Best tenth of new lines",0.7,2.116,0.071,1,0
-2,"Best tenth of new lines",0.7,1.522,0.113,0.811,0.029
-3,"Best tenth of new lines",0.7,1.229,0.147,0.659,0.046
-4,"Best tenth of new lines",0.7,0.958,0.146,0.543,0.055
-5,"Best tenth of new lines",0.7,0.745,0.138,0.454,0.059
-6,"Best tenth of new lines",0.7,0.576,0.122,0.382,0.06
-7,"Best tenth of new lines",0.7,0.443,0.105,0.324,0.059
-8,"Best tenth of new lines",0.7,0.34,0.086,0.277,0.055
-9,"Best tenth of new lines",0.7,0.26,0.07,0.239,0.051
-10,"Best tenth of new lines",0.7,0.197,0.057,0.207,0.048
+1,"Perennial parents",0.7,0.539,0.023,1,0
+2,"Perennial parents",0.7,0.495,0.024,0.976,0.002
+3,"Perennial parents",0.7,0.482,0.023,0.953,0.004
+4,"Perennial parents",0.7,0.466,0.023,0.931,0.005
+5,"Perennial parents",0.7,0.447,0.023,0.91,0.006
+6,"Perennial parents",0.7,0.425,0.023,0.889,0.007
+7,"Perennial parents",0.7,0.401,0.022,0.869,0.008
+8,"Perennial parents",0.7,0.374,0.022,0.851,0.009
+9,"Perennial parents",0.7,0.344,0.021,0.831,0.009
+10,"Perennial parents",0.7,0.313,0.02,0.813,0.009
+1,"New lines",0.7,4.15,0.108,1,0
+2,"New lines",0.7,2.356,0.106,0.644,0.014
+3,"New lines",0.7,1.726,0.104,0.458,0.017
+4,"New lines",0.7,1.288,0.099,0.347,0.017
+5,"New lines",0.7,0.976,0.092,0.273,0.017
+6,"New lines",0.7,0.75,0.084,0.222,0.017
+7,"New lines",0.7,0.583,0.073,0.185,0.017
+8,"New lines",0.7,0.453,0.063,0.156,0.015
+9,"New lines",0.7,0.354,0.055,0.134,0.015
+10,"New lines",0.7,0.276,0.046,0.117,0.014
+1,"Best tenth of new lines",0.7,5.77,0.145,1,0
+2,"Best tenth of new lines",0.7,4.767,0.19,0.917,0.017
+3,"Best tenth of new lines",0.7,4.483,0.239,0.844,0.031
+4,"Best tenth of new lines",0.7,4.08,0.315,0.78,0.04
+5,"Best tenth of new lines",0.7,3.604,0.364,0.72,0.049
+6,"Best tenth of new lines",0.7,3.145,0.386,0.669,0.056
+7,"Best tenth of new lines",0.7,2.708,0.384,0.622,0.06
+8,"Best tenth of new lines",0.7,2.298,0.368,0.578,0.064
+9,"Best tenth of new lines",0.7,1.935,0.347,0.54,0.068
+10,"Best tenth of new lines",0.7,1.607,0.311,0.504,0.068

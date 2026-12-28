@@ -76,6 +76,73 @@ No script reads this file yet. The 11 perennial lines average 0.17 t/ha, the sam
 the published average behind `regrowth_kept_mean_poor_season` in
 [`parameters.csv`](../parameters.csv).
 
+## `yunnan_2012_2013.csv`
+
+Plot-level results for 22 rice entries at four sites in 2012 and 2013, with two
+replicates: Jing Hong, Menglian and Simao in Yunnan, China, and Na Pok in Lao PDR. There
+are 21 perennial lines from RD23 x *Oryza longistaminata*, including PR23, and one mutant,
+TZ.
+
+**Credit:** Wade, L. (2019). Data for Zhang et al. (2017), version 1. Mendeley Data.
+https://doi.org/10.17632/n67tjb72yd.1. Licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The trials are described in Zhang et al. (2017), *Field Crops Research* 207, 62-70.
+https://doi.org/10.1016/j.fcr.2017.03.007
+
+**Changes made here:** five columns of the `Combnied Data` sheet were saved as CSV and
+renamed. Regrowth was changed from a fraction to %, and numbers were rounded to 3
+decimals.
+
+| Column | Meaning |
+|---|---|
+| `Env` | Site, year and season. J = Jing Hong, M = Menglian, S = Simao, N = Na Pok; 2 = 2012, 3 = 2013; D = dry season, W = wet season |
+| `Entry` | Line name |
+| `Rep` | Replicate |
+| `Regrowth` | Plants that regrew, % |
+| `Yield` | Grain yield, t/ha |
+
+`NA` means not applicable or not recorded, and `M` means missing.
+
+**Cautions**
+
+1. **TZ is left out of the estimates.** It is a mutant of *O. sativa*, not a line from the
+   cross with the wild parent.
+2. **Line 137b has no data at Menglian and Simao.**
+3. **137a gave no grain at Menglian in the first crop**, recorded as 0. It is kept in the
+   estimates. Without it, the variance between lines would be 1.10 instead of 1.41.
+4. **Only first crops are used for yield variances** (`J2D`, `M2D` and `S2D`). The link
+   between yield and survival also uses the first crop at Na Pok (`N2W`).
+
+## `yunnan_2014_2017.csv`
+
+Plot-level results for nine entries at sites in Yunnan, China, from 2014 to 2017, with
+three replicates.
+
+**Credit:** Wade, L. (2019). *Data for: Genotype by environment interactions for
+performance of perennial rice genotypes (Oryza sativa L./Oryza longistaminata) relative
+to annual rice genotypes over regrowth cycles and locations in southern China*, version 1.
+Mendeley Data. https://doi.org/10.17632/fy9z5n4ycg.1. Licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The trials are described in Zhang et al. (2019), *Field Crops Research* 241, 107556.
+https://doi.org/10.1016/j.fcr.2019.107556
+
+**Changes made here:** five columns of the `9Gtrials` sheet were saved as CSV and
+renamed. Numbers were rounded to 3 decimals.
+
+The columns are as above, except:
+
+- `Env` is a letter for the site (J = Jing Hong, P = Puer, H = Hongta, W = Wenshan,
+  Y = Yuanyang, L = Lancang, D = Dehong), the last digit of the year, the season (D or W) and the
+  number of the crop since planting. For example, `J4W2` is the second crop at Jing Hong,
+  in the 2014 wet season.
+- `Entry`: G1 = 264, G2 = Bt69, G3 = Bt71, G4 = 139A, G5 = mutant TZ, G6 = PR23,
+  G7 = annual RD23 left to regrow, G8 = annual BN21 left to regrow, G9 = BN21 planted
+  again each season.
+
+Only RD23 (G7) is used so far, for the yield and survival of annual rice on irrigated land.
+
 ## `pr23_yunnan.csv`
 
 Yields of the perennial variety PR23 from one planting, and of annual rice

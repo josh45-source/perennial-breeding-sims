@@ -9,7 +9,7 @@
 # strategies are therefore calculated repeat by repeat.
 
 runs <- as.integer(c(commandArgs(trailingOnly = TRUE), 100)[1])   # repeats
-correlations  <- c(-0.4, 0.3, 0.7)               # links between yield and regrowth
+correlations  <- c(-0.4, 0.1, 0.7)               # links between yield and regrowth
 growing_sites <- c("laos", "irrigated", "poor")  # see settings.R
 cores         <- max(1, min(8, parallel::detectCores() - 1), na.rm = TRUE)
 
@@ -33,24 +33,24 @@ load_all <- function() {
               "strategy_b_backcross.R", "strategy_c_genomic.R")) source(f)
 }
 
-# One repeat for one correlation. The same parents are used at every growing site and
-# in every check. The result does not depend on the number of cores.
+# One repeat for one correlation. Every growing site starts from the same genomes, but
+# the genes get the yields and annual survival of that site. All checks use the same
+# parents. The result does not depend on the number of cores.
 one_repeat <- function(job, cases) {
-  s <- settings
-  s$threads            <- 1
-  s$cor_yield_regrowth <- job$correlation
-  set.seed(s$seed + job$run)
-  rice <- make_rice(s)
-  do.call(rbind, lapply(cases, function(case) one_case(c(job, case), rice, s)))
+  at <- sapply(cases, `[[`, "site")
+  do.call(rbind, lapply(unique(at), function(site) {
+    s <- modifyList(settings, sites[[site]])
+    s$threads            <- 1
+    s$cor_yield_regrowth <- job$correlation
+    set.seed(s$seed + job$run)
+    rice <- make_rice(s)
+    do.call(rbind, lapply(cases[at == site], function(case) one_case(c(job, case), rice, s)))
+  }))
 }
 
 # All strategies for one growing site and one set of `breeding` settings.
 one_case <- function(job, rice, s) {
   strategies <- list(A = strategy_a, B = strategy_b, C = strategy_c)
-  site <- sites[[job$site]]
-  s$harvests_per_year  <- site$harvests_per_year
-  s$kept_intercept     <- site$kept_intercept
-  s$vigour_loss        <- site$vigour_loss
   b <- modifyList(breeding, job$changes)
 
   set.seed(s$seed + job$run)

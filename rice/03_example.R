@@ -12,7 +12,7 @@ source("../shared/traits.R")
 source("settings.R")
 source("02_founders.R")
 
-correlations <- c(-0.4, 0.3, 0.7)   # the values to compare
+correlations <- c(-0.4, 0.1, 0.7)   # the values to compare
 runs         <- 10                  # repeats of the whole simulation for each value
 
 one_run <- function(run, correlation) {
@@ -86,7 +86,7 @@ if (nrow(shown) > 0) {
   png(paste0(prefix, ".png"), width = 2000, height = 1050, res = 200)
   layout(rbind(1:2, 3), heights = c(6, 1))
   par(mar = c(4, 3.5, 3, 1), family = "sans")
-  panel("yield_mean", "Grain yield, t/ha", 3)
+  panel("yield_mean", "Grain yield, t/ha", max(3, shown$yield_mean))
   panel("stand_mean", "Share of plants alive", 1)
   par(mar = c(0, 0, 0, 0))
   plot.new()
