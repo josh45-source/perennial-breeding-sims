@@ -76,6 +76,15 @@ for (r in c(-0.4, 0, 0.7)) {
   stopifnot(near(diag(var(g)), c(0.16, 0.33)), near(cor(g)[1, 2], r))
 }
 
+# Large genes keep the parent averages and carry the share that was set.
+made <- make_effects(reference, annual, perennial, c(3, -2.5), c(0.5, 2), c(0.16, 0.33), 0.3,
+                     large_genes = 2, large_share = 0.8)
+value <- function(m) sweep((m - 1) %*% made$effects, 2, made$intercept, "+")
+stopifnot(length(made$large) == 2, near(colMeans(value(annual)), c(3, -2.5)),
+          near(colMeans(value(perennial)), c(0.5, 2)))
+gap   <- (colMeans(annual) - colMeans(perennial))[made$large]
+stopifnot(near(sum(gap * made$effects[made$large, "regrowth"]) / (-2.5 - 2), 0.8, 0.1))
+
 # Marker effects predict lines that were not used to estimate them, and predict
 # nothing when the records are only noise.
 set.seed(1)

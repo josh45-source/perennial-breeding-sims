@@ -218,7 +218,7 @@ out <- rbind(
     p(paste0("pr23_yield_year", y, "_vs_year1"), pr23_rel[y], "ratio", "calculated",
       china, "medium", "One variety at Mengzhe; the irrigated setting is fitted to this trial"))),
 
-  # Costs, used to compare breeding strategies.
+  # Costs. They only put the breeding strategies on an equal footing.
   p("breeding_budget", c(26781, 31318, 39222), "US$", "published", costs, "medium",
     "Average cost of a rice breeding pipeline in India, Nepal, Tanzania and Ghana, without overheads"),
   p("cost_genotype", c(10, 10.5, 11), "US$ per plant", "published", eib, "medium",

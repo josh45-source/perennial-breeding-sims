@@ -11,16 +11,19 @@ make_lines <- function(annual, perennial, s, SP) {
   list(f1 = f1, lines = lines)
 }
 
-# Returns the simulation parameters, the positions of the genes, and four
-# populations: annual, perennial, f1 and lines. Real annual x perennial F1 plants are partly sterile; that is
-# not modelled.
-make_rice <- function(s) {
-  # Two groups of rice that separated some generations ago.
-  n_each <- max(s$n_annual, s$n_perennial)
-  haplotypes <- runMacs2(
-    nInd = 2 * n_each, nChr = s$n_chromosomes, segSites = s$sites_per_chromosome,
+# Genomes of two groups of rice that separated some generations ago.
+make_genomes <- function(s) {
+  runMacs2(
+    nInd = 2 * max(s$n_annual, s$n_perennial), nChr = s$n_chromosomes, segSites = s$sites_per_chromosome,
     Ne = s$effective_size, bp = s$chromosome_bp, genLen = s$chromosome_morgans,
     mutRate = s$mutation_rate, split = s$split_generations)
+}
+
+# Returns the simulation parameters, the positions of the genes, and four
+# populations: annual, perennial, f1 and lines. Real annual x perennial F1 plants are
+# partly sterile; that is not modelled.
+make_rice <- function(s, haplotypes = make_genomes(s)) {
+  n_each <- max(s$n_annual, s$n_perennial)
   SP <- SimParam$new(haplotypes)
   SP$nThreads <- as.integer(s$threads)
 
@@ -39,7 +42,10 @@ make_rice <- function(s) {
     annual_mean    = c(s$annual_yield, qnorm(s$annual_survival)),
     perennial_mean = c(s$perennial_yield, qnorm(s$perennial_survival)),
     variance       = c(s$yield_variance, s$regrowth_variance),
-    correlation    = s$cor_yield_regrowth)
+    correlation    = s$cor_yield_regrowth,
+    large_genes    = s$large_regrowth_genes,
+    large_share    = s$large_regrowth_share,
+    chromosome     = (genes - 1) %/% s$sites_per_chromosome)
   add_traits(SP, made)
 
   annual    <- resetPop(annual, simParam = SP)
