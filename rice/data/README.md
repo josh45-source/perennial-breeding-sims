@@ -34,20 +34,47 @@ was removed. No value was changed.
 
 ## Problems found in the file
 
-1. **The Phonengam 2012 yields appear to be a copy of the 2011 yields.** Of the
-   36 plots with a yield, 31 are identical in both years and the other 5 differ
-   by 0.01 t/ha. The file averages 2.63 t/ha for 2012, but the paper reports
+1. **The Phonengam 2012 yields are wrong, and appear to be a copy of the 2011
+   yields.** The data author confirmed the error (L. J. Wade, personal
+   communication, 28 December 2026). Of the 36 plots with a yield, 31 are
+   identical in both years and the other 5 differ by 0.01 t/ha. The file averages 2.63 t/ha for 2012, but the paper reports
    0.17 t/ha for that site (which it calls Pakse). These 2012 yields are not
    used. The published average is used instead, only to show how poor a season
-   can be.
-2. **The regrowth percentages do not look like independent plot measurements.**
+   can be. The correct line averages are in
+   [`phonengam_2012_means.csv`](#phonengam_2012_meanscsv).
+2. **The regrowth percentages at the two sites follow a very regular pattern.**
    Na Pok is exactly 2 points below Phonengam in 31 of 39 plots and equal in the
-   other 8. Only line averages are used, and no heritability is
-   calculated from them.
+   other 8. The data author says the sites were scored separately, and that
+   similar values are expected because regrowth is strongly heritable (L. J. Wade,
+   personal communication, 28 December 2026). As a precaution, only line averages are used
+   and no heritability is calculated from them.
 3. **RD23 did not survive and was sown again in 2012.** Its 2012 yield is not
    regrowth, so RD23 is left out of the estimates.
 4. **Regrowth yields at Na Pok 2012 are incomplete.** Lines 7 and 11 have none,
    and lines 8 and 9 each lack one plot.
+
+The low yields in 2012 are not an error. These trials were essentially rainfed,
+while perennial rice is usually reported from irrigated land.
+
+## `phonengam_2012_means.csv`
+
+Average grain yield of each entry at Phonengam in 2012, in t/ha. These replace the
+wrong yields described above. `Entry` matches `laos_trials.csv`, and `M` means
+missing.
+
+**Credit:** L. J. Wade, The University of Queensland, personal communication,
+28 December 2026, included with permission. Please also cite the paper (Samson et
+al. 2018) and the dataset (Wade 2019), both given above.
+
+- **There are no replicate data**, so plot error can't be estimated from this file.
+- **FS_11 (entry 1) is missing.**
+- **RD23 (entry 13) was sown again in 2012**, so its yield is not regrowth.
+- **The lines barely differ:** 0.15 to 0.18 t/ha, rounded to 0.01. The averages show
+  how poor the season was, but not which lines regrow better.
+
+No script reads this file yet. The 11 perennial lines average 0.17 t/ha, the same as
+the published average behind `regrowth_kept_mean_poor_season` in
+[`parameters.csv`](../parameters.csv).
 
 ## `pr23_yunnan.csv`
 
